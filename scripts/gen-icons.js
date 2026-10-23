@@ -78,7 +78,7 @@ const AMBER_700 = [180, 83, 9];
 const AMBER_100 = [254, 243, 199];
 const AMBER_600 = [217, 119, 6];
 
-// Ícono: cuadrado redondeado ámbar + "bollo" (círculo claro con 3 marcas)
+// Ícono: cuadrado redondeado ámbar + tienda (techo triangular, puerta, ventana)
 function pixel(u, v) {
     const corner = 0.22;
     const ax = Math.abs(u - 0.5);
@@ -91,16 +91,50 @@ function pixel(u, v) {
     }
     if (!inside) return [0, 0, 0, 0];
 
-    const bx = u - 0.5;
-    const by = v - 0.52;
-    const br = 0.27;
-    if (bx * bx + by * by <= br * br) {
-        // marcas diagonales del bollo
-        for (const k of [-0.13, 0, 0.13]) {
-            if (Math.abs(by - 0.5 * bx - k) < 0.016) return [...AMBER_600, 255];
+    // Techo triangular (pico en 0.5, base 0.1..0.9, altura hasta 0.45)
+    const roofTop = 0.45;
+    const roofBaseY = 0.65;
+    const roofLeft = 0.12;
+    const roofRight = 0.88;
+    if (v < roofBaseY) {
+        // Dentro del triángulo del techo
+        const relY = (roofBaseY - v) / (roofBaseY - roofTop);
+        const currentWidth = relY * ((roofRight - roofLeft) / 2);
+        if (u >= 0.5 - currentWidth && u <= 0.5 + currentWidth) {
+            return [...AMBER_600, 255];
         }
-        return [...AMBER_100, 255];
     }
+
+    // Cuerpo de la tienda (rectángulo 0.18..0.82, 0.65..0.92)
+    const bodyLeft = 0.18;
+    const bodyRight = 0.82;
+    const bodyTop = 0.65;
+    const bodyBottom = 0.92;
+    if (u >= bodyLeft && u <= bodyRight && v >= bodyTop && v <= bodyBottom) {
+        // Puerta central (0.38..0.62, 0.72..0.92)
+        const doorLeft = 0.38;
+        const doorRight = 0.62;
+        const doorTop = 0.72;
+        if (u >= doorLeft && u <= doorRight && v >= doorTop) {
+            return [...AMBER_100, 255];
+        }
+        // Ventana izquierda (0.22..0.34, 0.68..0.80)
+        const win1Left = 0.22;
+        const win1Right = 0.34;
+        const win1Top = 0.68;
+        const win1Bottom = 0.80;
+        if (u >= win1Left && u <= win1Right && v >= win1Top && v <= win1Bottom) {
+            return [...AMBER_100, 255];
+        }
+        // Ventana derecha (0.66..0.78, 0.68..0.80)
+        const win2Left = 0.66;
+        const win2Right = 0.78;
+        if (u >= win2Left && u <= win2Right && v >= win1Top && v <= win1Bottom) {
+            return [...AMBER_100, 255];
+        }
+        return [...AMBER_700, 255];
+    }
+
     return [...AMBER_700, 255];
 }
 
