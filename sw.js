@@ -1,4 +1,4 @@
-const CACHE = "ventas-app-v1";
+const CACHE = "ventas-app-v2";
 const ASSETS = [
     "./",
     "./index.html",
