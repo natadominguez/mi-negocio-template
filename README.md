@@ -54,7 +54,8 @@ npm run icons        # regenera los íconos PWA
 ├── icon-192.png          # íconos generados por scripts/gen-icons.js
 ├── icon-512.png
 ├── scripts/
-│   └── gen-icons.js      # generador de íconos PNG (tienda) sin dependencias
+│   └── convert-icon.js  # convierte icon.svg (Heroicons) a PNG
+├── icon.svg             # ícono SVG original (Heroicons Building Storefront)
 └── package.json
 ```
 

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "tailwindcss -i input.css -o styles.css --watch",
     "build:css": "tailwindcss -i input.css -o styles.css --minify",
-    "icons": "node scripts/gen-icons.js"
+    "icons": "node scripts/convert-icon.js"
   },
   "keywords": [],
   "author": "",
@@ -13,6 +13,7 @@
   "description": "",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.3.3"
   }
 }
