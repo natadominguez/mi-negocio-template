@@ -42,6 +42,22 @@ npm run build:css    # styles.css minificado para producción
 npm run icons        # regenera los íconos PWA
 ```
 
+## 📁 Estructura
+
+```
+├── index.html            # vistas: Onboarding, Registrar, Ventas, Productos, Dashboard
+├── script.js             # lógica: catálogo+stock, ventas, fiados, historial, stats, tema
+├── input.css             # fuente Tailwind (@import + custom-variant dark)
+├── styles.css            # generado por el build (no se commitea)
+├── manifest.webmanifest  # PWA manifest
+├── sw.js                 # service worker (cache stale-while-revalidate)
+├── icon-192.png          # íconos generados por scripts/gen-icons.js
+├── icon-512.png
+├── scripts/
+│   └── gen-icons.js      # generador de íconos PNG (tienda) sin dependencias
+└── package.json
+```
+
 ## ☁️ Deploy
 
 Netlify: build command `npm run build:css`, publish directory `.`
