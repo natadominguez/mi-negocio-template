@@ -1,9 +1,12 @@
-const CACHE = "ventas-app-v2";
+const CACHE = "ventas-template-v1";
 const ASSETS = [
     "./",
     "./index.html",
     "./styles.css",
     "./script.js",
+    "./db.js",
+    "./supabase-config.js",
+    "./vendor/supabase.js",
     "./manifest.webmanifest",
     "./icon-192.png",
     "./icon-512.png",
@@ -27,9 +30,12 @@ self.addEventListener("activate", (event) => {
     self.clients.claim();
 });
 
-// Stale-while-revalidate: sirve del cache y actualiza en segundo plano
+// Stale-while-revalidate: sirve del cache y actualiza en segundo plano.
+// Solo same-origin: las llamadas a Supabase van directo a la red.
 self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
+    const url = new URL(event.request.url);
+    if (url.origin !== location.origin) return;
     event.respondWith(
         caches.match(event.request).then((cached) => {
             const fetched = fetch(event.request)

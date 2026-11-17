@@ -1,74 +1,57 @@
-# 🧾 App de Ventas — Template
+# App de ventas — template multi-negocio
 
-Plantilla genérica de app de ventas para pequeños negocios. En el primer arranque, un **wizard de onboarding** le pregunta al comerciante el nombre de su negocio y sus productos — panaderías, empanaderías, pizzerías, heladerías, lo que sea.
+Template de app de registro de ventas para pequeños negocios: panaderías, empanadas, pizzas, helados, kioscos, venta ambulante con varios vendedores, etc.
 
-Es una **PWA**: se instala en el celular como app nativa y funciona offline.
+PWA instalable, **offline-first** (funciona sin señal) y **multi-usuario**: un negocio tiene un administrador y varios vendedores, cada uno con su cuenta, vendiendo desde su propio celular.
 
-## ✨ Características
+## Qué incluye
 
-- **Onboarding inicial** — nombre del negocio + carga inicial de productos, con opción "se vende por docena" que crea automáticamente la media docena y la docena como packs
-- **Order pad** — cada producto con stepper `[−] n [+]` para armar pedidos mixtos en segundos
-- **Ventas multi-item** — una venta puede combinar varios productos; total en vivo
-- **Catálogo editable** — agregar, editar y eliminar productos con precio y stock
-- **Control de stock** — descuenta en cada venta, alerta cuando quedan menos de 5 unidades
-- **Packs que consumen stock** — docenas, medias docenas y promos descuentan de los componentes base
-- **Métodos de pago** — efectivo, transferencia (con alias copiable) y fiado
-- **Fiados** — ventas a crédito a nombre de alguien, con opción de marcarlas como cobradas
-- **Cierre de día** — archiva las ventas en un historial con detalle expandible
-- **Resumen de caja** — efectivo, transferencias, por cobrar y unidades del día
-- **Dashboard** — productos más pedidos y días con más ventas
-- **Exportar e importar** — respaldo JSON restaurable y CSV para Excel
-- **Modo oscuro** y diseño responsive con menú hamburguesa
+- **Roles**: admin (todo el negocio: productos, dashboard consolidado por vendedor, equipo) y vendedor (registra y ve solo sus ventas, caja y fiados)
+- **Onboarding**: nombre del negocio, alias de transferencias, productos con stock y opción "se vende por docena" (crea packs automáticos)
+- **Ventas multi-item** con efectivo, transferencia o fiado (con cliente), fiados pendientes que sobreviven al cierre
+- **Caja del día**: capital inicial, gastos, ganancias en efectivo, transferencias, falta cobrar y caja final — el efectivo esperado arrastra como capital de mañana
+- **Dashboard** con filtro por período (hoy / mes / día / todo) **y por vendedor** (admin)
+- **Equipo** (admin): agregar vendedores por email — cuando esa persona crea su cuenta con ese email entra directo al negocio
+- **Sync con Supabase**: opt-in, realtime, tombstones para borrados offline, push-antes-de-pull para no perder cambios locales
+- Export JSON/CSV, modo oscuro, editor de catálogo con promos/packs
 
-## 🛠️ Stack
+## Cómo se deploya (por cliente)
 
-- HTML + JavaScript vanilla — sin frameworks, sin bundler
-- [Tailwind CSS v4](https://tailwindcss.com) vía CLI (build estático, sin CDN)
-- `localStorage` como persistencia
-- Service worker propio (stale-while-revalidate)
+1. **Crear proyecto Supabase** (gratis): https://supabase.com → New project
+2. En **SQL Editor**, correr completo `supabase/schema.sql`
+3. En **Authentication → Providers → Email**: habilitado. Para uso inmediato conviene desactivar *Confirm email* (así el signup da sesión directa; el email de vendedores lo verifica implícitamente el admin al cargarlo)
+4. Copiar URL + anon key de **Settings → API** en `supabase-config.js`
+5. Deploy en Netlify: build `npm run build:css`, publish `.` — o cualquier hosting estático
 
-## 🚀 Desarrollo
+## Flujo de uso
 
-Requiere [Node.js](https://nodejs.org) ≥ 18.
+- **Dueño**: abre la app → "Crear cuenta" → "Creá tu negocio" → onboarding (o sync) → en **Equipo** carga el email de cada vendedor
+- **Vendedor**: abre la app en su celular → "Crear cuenta" con el email que le cargaron → ya ve el catálogo del negocio y solo sus ventas
+- Sin cuenta, la app funciona igual en modo local (comerciante único sin equipo)
 
-```bash
-npm install
-npm run dev          # Tailwind en modo watch
-npx http-server -p 8080   # servir (el SW requiere HTTP)
-```
+## Comandos
 
 ```bash
-npm run build:css    # styles.css minificado para producción
-npm run icons        # regenera los íconos PWA
+npm run build:css   # CSS producción
+npm run dev         # watch CSS
+npx http-server -p 8081   # servir local (el SW requiere HTTP)
 ```
 
-## 📁 Estructura
+## Estructura
 
 ```
-├── index.html            # vistas: Onboarding, Registrar, Ventas, Productos, Dashboard
-├── script.js             # lógica: catálogo+stock, ventas, fiados, historial, stats, tema
-├── input.css             # fuente Tailwind (@import + custom-variant dark)
-├── styles.css            # generado por el build (no se commitea)
-├── manifest.webmanifest  # PWA manifest
-├── sw.js                 # service worker (cache stale-while-revalidate)
-├── icon-192.png          # íconos generados por scripts/gen-icons.js
-├── icon-512.png
-├── scripts/
-│   └── convert-icon.js  # convierte icon.svg (Heroicons) a PNG
-├── icon.svg             # ícono SVG original (Heroicons Building Storefront)
-└── package.json
+index.html      — vistas (onboarding, login, registrar, ventas, productos, dashboard, equipo)
+script.js       — lógica de la app
+db.js           — capa de sync con Supabase (multi-tenant)
+supabase-config.js — URL + anon key por deploy
+supabase/schema.sql — tablas + RLS + helpers (correr una vez por proyecto)
+vendor/supabase.js  — supabase-js UMD vendorizado
+sw.js           — service worker (solo cachea same-origin)
 ```
 
-## ☁️ Deploy
+## Roadmap
 
-Netlify: build command `npm run build:css`, publish directory `.`
-
-## 💼 Cómo usar este template
-
-1. Copiá este proyecto para cada negocio cliente
-2. Deployalo en Netlify con una URL propia (ej. `ventas-pizzeria-x.netlify.app`)
-3. El comerciante abre la app, completa el onboarding y ya la tiene funcionando
-
-## 📄 Licencia
-
-Todos los derechos reservados © 2026 Natanael Domínguez.
+- [x] Etapa 1: multi-tenant (negocios, miembros, roles, sync por vendedor)
+- [ ] Etapa 2: vista consolidada por vendedor, cierres por vendedor en dashboard
+- [ ] Etapa 3: stock asignado por vendedor (reparto diario + devolución de sobrantes)
+- [ ] Modo "monto libre" para negocios que solo anotan totales
