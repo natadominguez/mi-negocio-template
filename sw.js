@@ -1,8 +1,9 @@
-const CACHE = "ventas-template-v1";
+const CACHE = "ventas-template-v2";
 const ASSETS = [
     "./",
     "./index.html",
     "./styles.css",
+    "./core.js",
     "./script.js",
     "./db.js",
     "./supabase-config.js",

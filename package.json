@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "tailwindcss -i input.css -o styles.css --watch",
     "build:css": "tailwindcss -i input.css -o styles.css --minify",
-    "icons": "node scripts/convert-icon.js"
+    "icons": "node scripts/convert-icon.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",

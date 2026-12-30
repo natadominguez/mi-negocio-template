@@ -1,6 +1,5 @@
 const PRODUCTOS_SEED = {};
 
-const STOCK_BAJO = 5;
 const STORAGE_KEY = "ventas";
 const HISTORIAL_KEY = "historial";
 const CONFIG_KEY = "config";
@@ -142,7 +141,6 @@ const mensajeEquipo = document.getElementById("mensaje-equipo");
 
 const VISTAS = ["registrar", "ventas", "productos", "dashboard", "equipo"];
 const VISTAS_VENDEDOR = ["registrar", "ventas"];
-const LOCALE = "es-AR";
 
 const esVendedor = () => membresia?.rol === "vendedor";
 const miUid = () => DB.sesionActual()?.user?.id || null;
@@ -152,39 +150,12 @@ const ventasVista = () => ventas.filter(esPropia);
 const gastosVista = () => gastos.filter(esPropia);
 const historialVista = () => historial.filter(esPropia);
 
-function nuevoId() {
-    return crypto.randomUUID
-        ? crypto.randomUUID()
-        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-}
-
 function marcarBorrado(tipo, id) {
     try {
         const borrados = JSON.parse(localStorage.getItem(BORRADOS_KEY)) || {};
         (borrados[tipo] = borrados[tipo] || []).push(id);
         localStorage.setItem(BORRADOS_KEY, JSON.stringify(borrados));
     } catch {}
-}
-
-function normalizarVenta(venta) {
-    if (Array.isArray(venta.items)) {
-        return { pago: "efectivo", id: nuevoId(), ...venta };
-    }
-    return {
-        id: nuevoId(),
-        fecha: venta.fecha,
-        total: venta.total,
-        pago: "efectivo",
-        items: [
-            {
-                productoId: venta.productoId,
-                producto: venta.producto,
-                cantidad: venta.cantidad,
-                precioUnitario: venta.precioUnitario,
-                subtotal: venta.total,
-            },
-        ],
-    };
 }
 
 function cargarVentas() {
@@ -286,53 +257,10 @@ function estadoSync() {
     }
 }
 
-function formatoMoneda(valor) {
-    const n = Number(valor);
-    return "$" + (Number.isFinite(n) ? n : 0).toLocaleString(LOCALE);
-}
-
-function esc(texto) {
-    return String(texto).replace(
-        /[&<>"']/g,
-        (c) =>
-            ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
-    );
-}
-
-function stockDisponible(id) {
-    const p = productos[id];
-    if (!p) return 0;
-    if (p.consume) {
-        return Math.min(
-            ...p.consume.map((c) =>
-                Math.floor((productos[c.id]?.stock || 0) / c.cantidad)
-            )
-        );
-    }
-    return p.stock || 0;
-}
-
-function componentesDe(item) {
-    const p = productos[item.productoId];
-    if (p?.consume) {
-        return p.consume.map((c) => ({ id: c.id, cantidad: c.cantidad * item.cantidad }));
-    }
-    return [{ id: item.productoId, cantidad: item.cantidad }];
-}
+const stockDisponible = (id) => stockDisponibleDe(id, productos);
 
 function ajustarStock(venta, signo) {
-    const afectados = new Set();
-    venta.items.forEach((item) =>
-        componentesDe(item).forEach((c) => {
-            if (productos[c.id]) {
-                productos[c.id].stock = Math.max(
-                    0,
-                    (productos[c.id].stock || 0) + signo * c.cantidad
-                );
-                afectados.add(c.id);
-            }
-        })
-    );
+    const afectados = aplicarAjusteStock(productos, venta, signo);
     guardarProductos();
     afectados.forEach((id) => DB.pushProducto(id, productos[id]));
 }
@@ -378,16 +306,6 @@ function badgePago(venta) {
     const vendedor = badgeVendedor(venta);
     if (vendedor) badges.push(vendedor);
     return badges.join(" ");
-}
-
-function unidadesDe(venta) {
-    return venta.items.reduce((sum, item) => sum + item.cantidad, 0);
-}
-
-function resumenItems(venta) {
-    return venta.items
-        .map((item) => `${item.cantidad}× ${esc(item.producto)}`)
-        .join(" + ");
 }
 
 function aplicarTema() {
@@ -630,20 +548,7 @@ function capitalDeHoy() {
 }
 
 function calcularResumenCaja() {
-    const capital = capitalDeHoy();
-    const propias = ventasVista();
-    const efectivo = propias
-        .filter((v) => v.pago === "efectivo")
-        .reduce((sum, v) => sum + v.total, 0);
-    const transferencia = propias
-        .filter((v) => v.pago === "transferencia")
-        .reduce((sum, v) => sum + v.total, 0);
-    const faltacobrar = propias
-        .filter((v) => v.pago === "fiado")
-        .reduce((sum, v) => sum + v.total, 0);
-    const totalGastos = gastosVista().reduce((sum, g) => sum + g.monto, 0);
-    const cajaFinal = capital + efectivo - totalGastos;
-    return { capital, efectivo, transferencia, faltacobrar, totalGastos, cajaFinal };
+    return calcularCaja(capitalDeHoy(), ventasVista(), gastosVista());
 }
 
 function renderCaja() {
@@ -754,29 +659,13 @@ function cerrarDia() {
 // los saca del historial y los devuelve a las ventas activas para
 // que se puedan cobrar. Corre al iniciar y tras cada sync.
 function extraerFiadosPendientes() {
-    let movidas = 0;
-    historial.forEach((dia) => {
-        const pendientes = dia.ventas.filter(
-            (v) => v.pago === "fiado" && !v.eraFiado
-        );
-        if (!pendientes.length) return;
-        dia.ventas = dia.ventas.filter(
-            (v) => !(v.pago === "fiado" && !v.eraFiado)
-        );
-        pendientes.forEach((v) => {
-            delete v.cierreId;
-            if (!ventas.some((x) => x.id === v.id)) ventas.push(v);
-            movidas += 1;
-        });
-    });
-    if (!movidas) return 0;
-    historial = historial.filter(
-        (d) => d.ventas.length || (d.gastos || []).length
-    );
+    const res = extraerFiadosDeHistorial(ventas, historial);
+    if (!res.movidas) return 0;
+    historial = res.historial;
     localStorage.setItem(SYNC_PENDIENTE_KEY, "1");
     guardarVentas();
     guardarHistorial();
-    return movidas;
+    return res.movidas;
 }
 
 function renderizarVentas() {
@@ -944,19 +833,8 @@ function renderizarHistorial() {
     });
 }
 
-function generarIdProducto(nombre, dict = productos) {
-    const base =
-        nombre
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[̀-ͯ]/g, "")
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/^-|-$/g, "") || "producto";
-    let id = base;
-    let n = 2;
-    while (dict[id]) id = `${base}-${n++}`;
-    return id;
-}
+const generarIdProducto = (nombre, dict = productos) =>
+    generarIdProductoEn(nombre, dict);
 
 function guardarProducto() {
     const nombre = inputProdNombre.value.trim();
@@ -1130,37 +1008,10 @@ function todasLosGastos() {
 }
 
 function rangoDashboard() {
-    const periodo = dashPeriodo.value;
-    const ahora = new Date();
-    if (periodo === "todo") return null;
-
-    if (periodo === "hoy" || periodo === "otroDia") {
-        const f =
-            periodo === "otroDia" && dashFecha.value
-                ? new Date(dashFecha.value + "T00:00:00")
-                : ahora;
-        const desde = new Date(f);
-        desde.setHours(0, 0, 0, 0);
-        const hasta = new Date(f);
-        hasta.setHours(23, 59, 59, 999);
-        return { desde, hasta };
-    }
-
-    let anio = ahora.getFullYear();
-    let mes = ahora.getMonth() + 1;
-    if (periodo === "otroMes" && dashMes.value) {
-        [anio, mes] = dashMes.value.split("-").map(Number);
-    }
-    return {
-        desde: new Date(anio, mes - 1, 1),
-        hasta: new Date(anio, mes, 0, 23, 59, 59, 999),
-    };
-}
-
-function enRango(fechaISO, rango) {
-    if (!rango) return true;
-    const t = new Date(fechaISO).getTime();
-    return t >= rango.desde.getTime() && t <= rango.hasta.getTime();
+    return calcularRangoDashboard(dashPeriodo.value, {
+        mes: dashMes.value,
+        fecha: dashFecha.value,
+    });
 }
 
 function renderOpcionesVendedor() {
@@ -1347,38 +1198,8 @@ function exportarJSON() {
 }
 
 function exportarCSV() {
-    const filas = [
-        ["fecha", "hora", "vendedor", "producto", "cantidad", "precio_unitario", "subtotal", "pago", "cliente", "total_venta", "cierre"],
-    ];
-    const agregar = (v, cierre) => {
-        const f = new Date(v.fecha);
-        const fecha = f.toLocaleDateString(LOCALE);
-        const hora = f.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
-        v.items.forEach((item) =>
-            filas.push([
-                fecha, hora, nombreVendedor(v.vendedorId), item.producto, item.cantidad, item.precioUnitario,
-                item.subtotal, v.pago, v.cliente || "", v.total, cierre,
-            ])
-        );
-    };
-    ventas.forEach((v) => agregar(v, ""));
-    historial.forEach((dia) => {
-        const cierre = new Date(dia.cierre).toLocaleDateString(LOCALE);
-        dia.ventas.forEach((v) => agregar(v, cierre));
-    });
-
-    const csv = filas
-        .map((fila) =>
-            fila
-                .map((celda) => {
-                    const s = String(celda);
-                    return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-                })
-                .join(";")
-        )
-        .join("\r\n");
-
-    descargar(`ventas-${hoyISO()}.csv`, "﻿" + csv, "text/csv;charset=utf-8");
+    const csv = generarCSV(ventas, historial, nombreVendedor);
+    descargar(`ventas-${hoyISO()}.csv`, csv, "text/csv;charset=utf-8");
 }
 
 function importarRespaldo(archivo) {
