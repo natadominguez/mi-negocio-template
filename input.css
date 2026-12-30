@@ -1,3 +1,22 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-mono-primary: #37F712;
+    --color-mono-secondary: #00A6F4;
+    --color-mono-success: #00A63D;
+    --color-mono-warning: #FE9900;
+    --color-mono-danger: #FF2157;
+    --color-mono-surface: #E7E5E4;
+    --color-mono-text: #78716B;
+}
+
+@layer base {
+    body {
+        font-variant-numeric: tabular-nums;
+    }
+}
