@@ -13,7 +13,8 @@ PWA instalable, **offline-first** (funciona sin señal) y **multi-usuario**: un 
 - **Dashboard** con filtro por período (hoy / mes / día / todo) **y por vendedor** (admin)
 - **Equipo** (admin): agregar vendedores por email — cuando esa persona crea su cuenta con ese email entra directo al negocio
 - **Sync con Supabase**: opt-in, realtime, tombstones para borrados offline, push-antes-de-pull para no perder cambios locales
-- Export JSON/CSV, modo oscuro, editor de catálogo con promos/packs
+- **Sistema de diseño Mono** (`DESIGN.md`): estética monospace (`Space Mono` / `JetBrains Mono`), alto contraste, densidad compacta y modo claro/oscuro
+- Export JSON/CSV, editor de catálogo con promos/packs
 
 ## Cómo se deploya (por cliente)
 
@@ -32,21 +33,29 @@ PWA instalable, **offline-first** (funciona sin señal) y **multi-usuario**: un 
 ## Comandos
 
 ```bash
-npm run build:css   # CSS producción
-npm run dev         # watch CSS
+npm run build:css         # CSS producción
+npm run dev               # watch CSS
+npm test                  # suite de tests (node --test)
+npm run icons             # regenerar íconos PWA
 npx http-server -p 8081   # servir local (el SW requiere HTTP)
 ```
 
 ## Estructura
 
 ```
-index.html      — vistas (onboarding, login, registrar, ventas, productos, dashboard, equipo)
-script.js       — lógica de la app
-db.js           — capa de sync con Supabase (multi-tenant)
-supabase-config.js — URL + anon key por deploy
-supabase/schema.sql — tablas + RLS + helpers (correr una vez por proyecto)
-vendor/supabase.js  — supabase-js UMD vendorizado
-sw.js           — service worker (solo cachea same-origin)
+index.html              — vistas (onboarding, login, registrar, ventas, productos, dashboard, equipo)
+script.js               — lógica de UI, router y estado
+core.js                 — lógica pura y normalización de datos
+db.js                   — capa de sync con Supabase (multi-tenant)
+input.css               — Tailwind CSS v4 + tokens del sistema Mono
+DESIGN.md               — especificación del sistema de diseño Mono
+AGENTS.md               — contexto y convenciones del proyecto (incl. Conventional Commits)
+.agents/skills/         — skills del workspace (design-mono)
+tests/                  — tests unitarios para core.js
+supabase-config.js      — URL + anon key por deploy
+supabase/schema.sql     — tablas + RLS + helpers (correr una vez por proyecto)
+vendor/supabase.js      — supabase-js UMD vendorizado
+sw.js                   — service worker (solo cachea same-origin)
 ```
 
 ## Roadmap
