@@ -4,52 +4,34 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-function crearContextoDB({ rol = "admin", uid = "user-1", negocioId = "neg-1", upserts = [] } = {}) {
+function crearContextoDB({ rol = "admin", uid = "user-1", negocioId = "neg-1", calls = [] } = {}) {
     const storage = new Map();
-    const supabaseMock = {
-        createClient() {
-            return {
-                auth: {
-                    getSession: async () => ({ data: { session: { user: { id: uid, email: "test@mail.com" } } } }),
-                },
-                rpc: async () => ({ data: null, error: null }),
-                from(tabla) {
-                    const chain = {
-                        select: () => chain,
-                        eq: () => chain,
-                        order: () => chain,
-                        limit: () => chain,
-                        maybeSingle: async () => ({
-                            data: { negocio_id: negocioId, rol, email: "test@mail.com", nombre: "Test" },
-                            error: null,
-                        }),
-                        upsert: (rows) => {
-                            upserts.push({ tabla, rows });
-                            return Promise.resolve({ error: null });
-                        },
-                        insert: (rows) => {
-                            upserts.push({ tabla, rows, op: "insert" });
-                            return Promise.resolve({ error: null });
-                        },
-                        delete: () => chain,
-                        in: () => Promise.resolve({ error: null }),
-                        then: (cb) => Promise.resolve({ error: null }).then(cb),
-                    };
-                    return chain;
-                },
-                channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
-            };
-        },
+    const fetchMock = async (url, opts = {}) => {
+        calls.push({ url, method: opts.method || "GET", body: opts.body ? JSON.parse(opts.body) : null, headers: opts.headers || {} });
+        if (url.endsWith("/get-session")) {
+            return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ user: { id: uid, email: "test@mail.com" } }) };
+        }
+        if (url.endsWith("/token")) {
+            return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ token: "jwt-123" }) };
+        }
+        if (url.endsWith("/me")) {
+            return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ membresia: { negocio_id: negocioId, rol, email: "test@mail.com", nombre: "Test" } }) };
+        }
+        if (url.endsWith("/negocios")) {
+            return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ membresia: { negocio_id: "neg-new", rol: "admin", email: "test@mail.com", nombre: "Nuevo" } }) };
+        }
+        return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ ok: true }) };
     };
 
     const ctx = {
-        supabase: supabaseMock,
-        SUPABASE_URL: "https://example.supabase.co",
-        SUPABASE_ANON_KEY: "anon",
-        document: { getElementById: () => null },
+        fetch: fetchMock,
+        NEON_AUTH_URL: "https://auth.example.neon.tech",
+        NEON_API_URL: "https://api.example.neon.tech",
+        document: { getElementById: () => null, addEventListener: () => {} },
         localStorage: {
             getItem: (k) => storage.get(k) ?? null,
             setItem: (k, v) => storage.set(k, String(v)),
+            removeItem: (k) => storage.delete(k),
         },
         console,
         setTimeout,
@@ -57,74 +39,44 @@ function crearContextoDB({ rol = "admin", uid = "user-1", negocioId = "neg-1", u
         location: { reload: () => {} },
     };
     const codigo = fs.readFileSync(path.join(__dirname, "..", "db.js"), "utf8");
-    vm.runInNewContext(
-        `${codigo}\nthis.__exports = { DB, filaVenta, filaItems, filaGasto, filaCierre, gastoDeFila, ventaDeFila };`,
-        ctx
-    );
-    return { ...ctx.__exports, storage };
+    vm.runInNewContext(`${codigo}\nthis.__exports = { DB };`, ctx);
+    return { ...ctx.__exports, storage, calls };
 }
 
-describe("db.js mappers y permisos", () => {
-    it("mapea ida y vuelta ventas, items, gastos y cierres preservando vendedorId", async () => {
-        const { DB, filaVenta, filaItems, ventaDeFila, filaGasto, gastoDeFila } = crearContextoDB({
-            uid: "admin-1",
-            negocioId: "neg-99",
-        });
-        await DB.init();
-
-        const ventaOriginal = {
-            id: "v-1",
-            fecha: "2026-12-30T12:00:00.000Z",
-            pago: "fiado",
-            cliente: "Pedro",
-            eraFiado: false,
-            total: 2000,
-            vendedorId: "vendedor-2",
-            cierreId: "c-1",
-            items: [
-                { productoId: "p1", producto: "Pizza", cantidad: 2, precioUnitario: 1000, subtotal: 2000 },
-            ],
-        };
-
-        const rowV = filaVenta(ventaOriginal);
-        assert.equal(rowV.negocio_id, "neg-99");
-        assert.equal(rowV.vendedor_id, "vendedor-2");
-        assert.equal(rowV.cierre_id, "c-1");
-
-        const rowsI = filaItems(ventaOriginal);
-        assert.equal(rowsI.length, 1);
-        assert.equal(rowsI[0].vendedor_id, "vendedor-2");
-
-        const reconstruida = ventaDeFila(rowV, rowsI);
-        assert.equal(reconstruida.vendedorId, "vendedor-2");
-        assert.equal(reconstruida.cliente, "Pedro");
-        assert.equal(reconstruida.cierreId, "c-1");
-
-        const gasto = { id: "g-1", fecha: "2026-12-30T12:00:00.000Z", descripcion: "Hielo", monto: 300, vendedorId: "vendedor-2" };
-        assert.deepEqual({ ...gastoDeFila(filaGasto(gasto)) }, gasto);
+describe("db.js cliente Neon y permisos", () => {
+    it("inicializa sesión, obtiene JWT y resuelve membresía vía /me", async () => {
+        const calls = [];
+        const { DB } = crearContextoDB({ rol: "admin", calls });
+        const init = await DB.init();
+        assert.equal(init.sesion.token, "jwt-123");
+        assert.equal(init.membresia.rol, "admin");
+        const meCall = calls.find((c) => c.url.endsWith("/me"));
+        assert.equal(meCall.headers.Authorization, "Bearer jwt-123");
     });
 
-    it("impide que un vendedor agregue o quite miembros y normaliza email del admin", async () => {
-        const upsertsV = [];
-        const ctxVend = crearContextoDB({ rol: "vendedor", upserts: upsertsV });
+    it("impide que un vendedor agregue o quite miembros y permite al admin", async () => {
+        const callsV = [];
+        const ctxVend = crearContextoDB({ rol: "vendedor", calls: callsV });
         await ctxVend.DB.init();
         const resVend = await ctxVend.DB.agregarVendedor("nuevo@mail.com", "Nuevo");
-        assert.equal(resVend.error, "Sin permiso");
-        assert.equal(upsertsV.length, 0);
+        assert.equal(resVend.error.message, "Sin permiso");
+        assert.equal(callsV.some((c) => c.url.endsWith("/miembros")), false);
 
-        const upsertsA = [];
-        const ctxAdmin = crearContextoDB({ rol: "admin", upserts: upsertsA });
+        const callsA = [];
+        const ctxAdmin = crearContextoDB({ rol: "admin", calls: callsA });
         await ctxAdmin.DB.init();
-        await ctxAdmin.DB.agregarVendedor("  JUAN@Mail.COM ", "Juan");
-        assert.equal(upsertsA[0].rows.email, "juan@mail.com");
-        assert.equal(upsertsA[0].rows.rol, "vendedor");
+        const resAdmin = await ctxAdmin.DB.agregarVendedor("juan@mail.com", "Juan");
+        assert.equal(resAdmin.error, null);
+        const postCall = callsA.find((c) => c.url.endsWith("/miembros") && c.method === "POST");
+        assert.equal(postCall.body.email, "juan@mail.com");
     });
 
-    it("subirTodo solo sube productos y config si es admin", async () => {
-        const upsertsV = [];
-        const ctxVend = crearContextoDB({ rol: "vendedor", upserts: upsertsV });
-        await ctxVend.DB.init();
-        const ok = await ctxVend.DB.subirTodo({
+    it("envía estado y borrados en subirTodo con Bearer JWT", async () => {
+        const calls = [];
+        const { DB, storage } = crearContextoDB({ rol: "admin", calls });
+        await DB.init();
+        storage.set("borrados", JSON.stringify({ ventas: ["v-old"] }));
+        const ok = await DB.subirTodo({
             productos: { p1: { nombre: "Pan", precio: 100, stock: 5 } },
             config: { alias: "mi.alias", negocio: "Mi Negocio" },
             historial: [],
@@ -132,6 +84,8 @@ describe("db.js mappers y permisos", () => {
             gastos: [],
         });
         assert.equal(ok, true);
-        assert.equal(upsertsV.some((u) => u.tabla === "productos" || u.tabla === "config"), false);
+        const subirCall = calls.find((c) => c.url.endsWith("/subir-todo"));
+        assert.equal(subirCall.headers.Authorization, "Bearer jwt-123");
+        assert.deepEqual(subirCall.body.borrados, { ventas: ["v-old"] });
     });
 });

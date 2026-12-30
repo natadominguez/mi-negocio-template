@@ -1,4 +1,4 @@
-const CACHE = "ventas-template-v2";
+const CACHE = "ventas-template-v3";
 const ASSETS = [
     "./",
     "./index.html",
@@ -6,8 +6,7 @@ const ASSETS = [
     "./core.js",
     "./script.js",
     "./db.js",
-    "./supabase-config.js",
-    "./vendor/supabase.js",
+    "./neon-config.js",
     "./manifest.webmanifest",
     "./icon-192.png",
     "./icon-512.png",
