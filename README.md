@@ -12,17 +12,18 @@ PWA instalable, **offline-first** (funciona sin señal) y **multi-usuario**: un 
 - **Caja del día**: capital inicial, gastos, ganancias en efectivo, transferencias, falta cobrar y caja final — el efectivo esperado arrastra como capital de mañana
 - **Dashboard** con filtro por período (hoy / mes / día / todo) **y por vendedor** (admin)
 - **Equipo** (admin): agregar vendedores por email — cuando esa persona crea su cuenta con ese email entra directo al negocio
-- **Sync con Supabase**: opt-in, realtime, tombstones para borrados offline, push-antes-de-pull para no perder cambios locales
+- **Sync con Neon**: opt-in, Neon Auth + Neon Function API + Lakebase Postgres, tombstones para borrados offline, push-antes-de-pull para no perder cambios locales y recarga automática al volver a la pestaña
 - **Sistema de diseño Mono** (`DESIGN.md`): estética monospace (`Space Mono` / `JetBrains Mono`), alto contraste, densidad compacta y modo claro/oscuro
 - Export JSON/CSV, editor de catálogo con promos/packs
 
 ## Cómo se deploya (por cliente)
 
-1. **Crear proyecto Supabase** (gratis): https://supabase.com → New project
-2. En **SQL Editor**, correr completo `supabase/schema.sql`
-3. En **Authentication → Providers → Email**: habilitado. Para uso inmediato conviene desactivar *Confirm email* (así el signup da sesión directa; el email de vendedores lo verifica implícitamente el admin al cargarlo)
-4. Copiar URL + anon key de **Settings → API** en `supabase-config.js`
-5. Deploy en Netlify: build `npm run build:css`, publish `.` — o cualquier hosting estático
+1. **Crear proyecto Neon** (gratis): https://neon.com → New project en una región con soporte para Neon Functions (`aws-us-east-1`, `aws-us-east-2`, `aws-eu-central-1` o `aws-ap-southeast-1`)
+2. Habilitar **Neon Auth** y agregar los orígenes (`http://localhost:8081` y tu dominio de Netlify) en **Trusted Domains**
+3. Correr `neon/schema.sql` en la base `neondb` (SQL Editor o Neon CLI)
+4. Desplegar la Neon Function: `neon functions deploy api --src functions/api/index.ts` (o `neon deploy`)
+5. Copiar `NEON_AUTH_URL` y la URL de la Function (`NEON_API_URL`) en `neon-config.js`
+6. Deploy en Netlify: build `npm run build:css`, publish `.` — o cualquier hosting estático
 
 ## Flujo de uso
 
@@ -46,15 +47,16 @@ npx http-server -p 8081   # servir local (el SW requiere HTTP)
 index.html              — vistas (onboarding, login, registrar, ventas, productos, dashboard, equipo)
 script.js               — lógica de UI, router y estado
 core.js                 — lógica pura y normalización de datos
-db.js                   — capa de sync con Supabase (multi-tenant)
+db.js                   — capa de sync con Neon (Neon Auth + Neon Function API)
+functions/api/index.ts  — backend Hono + pg + validación JWT (Neon Function)
+neon.ts                 — configuración de infraestructura Neon (Auth + Functions)
+neon-config.js          — NEON_AUTH_URL + NEON_API_URL por deploy
+neon/schema.sql         — tablas e índices en Lakebase Postgres (correr una vez por proyecto)
 input.css               — Tailwind CSS v4 + tokens del sistema Mono
 DESIGN.md               — especificación del sistema de diseño Mono
 AGENTS.md               — contexto y convenciones del proyecto (incl. Conventional Commits)
 .agents/skills/         — skills del workspace (design-mono)
-tests/                  — tests unitarios para core.js
-supabase-config.js      — URL + anon key por deploy
-supabase/schema.sql     — tablas + RLS + helpers (correr una vez por proyecto)
-vendor/supabase.js      — supabase-js UMD vendorizado
+tests/                  — tests unitarios para core.js y db.js
 sw.js                   — service worker (solo cachea same-origin)
 ```
 
