@@ -19,4 +19,9 @@
     body {
         font-variant-numeric: tabular-nums;
     }
+
+    button:not(:disabled),
+    a {
+        cursor: pointer;
+    }
 }
