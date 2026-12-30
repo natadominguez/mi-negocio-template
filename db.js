@@ -22,8 +22,8 @@ function syncEstado(texto, ok) {
     if (!el) return;
     el.textContent = texto;
     el.className = ok
-        ? "text-xs text-amber-200"
-        : "text-xs text-red-200 font-medium";
+        ? "font-mono text-xs text-[#37F712] mt-1"
+        : "font-mono text-xs text-[#FF2157] font-medium mt-1";
 }
 
 function marcarSyncPendiente() {
