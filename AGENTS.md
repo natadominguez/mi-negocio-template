@@ -61,4 +61,4 @@ Derivado de `app-ventas` (panadería, single-user en producción — **no tocarl
 - UI en español rioplatense (vos, "Cargá", "Ponele").
 - Diseño visual según `DESIGN.md` (sistema **Mono**: monospace, alto contraste, densidad compacta) — para cambios de UI, estilos o componentes, usar la skill `design-mono` (`.agents/skills/design-mono/SKILL.md`).
 - Código compacto, sin comentarios salvo que aporten.
-- Commits en español.
+- Commits en español siguiendo Conventional Commits (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `test:`, `chore:`).

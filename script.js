@@ -14,7 +14,6 @@ let config = cargarConfig();
 let productos = cargarProductos();
 let gastos = cargarGastos();
 let miembros = [];
-let membresia = null;
 const pedido = {};
 let pagoActual = "efectivo";
 let cobrandoId = null;
