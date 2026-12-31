@@ -135,7 +135,8 @@ app.post("/negocios", async (c) => {
         });
     } catch (e: any) {
         await client.query("rollback");
-        return c.json({ error: e.message || "Error creando negocio" }, 500);
+        console.error(e);
+        return c.json({ error: "Error creando negocio" }, 500);
     } finally {
         client.release();
     }
@@ -143,7 +144,7 @@ app.post("/negocios", async (c) => {
 
 app.get("/miembros", async (c) => {
     const m = await exigirMembresia(c);
-    if (!m) return c.json({ error: "Sin negocio" }, 403);
+    if (!m || m.rol !== "admin") return c.json({ error: "Sin permiso" }, 403);
     const { rows } = await pool.query(
         "select email, nombre, rol, user_id from miembros where negocio_id = $1 order by rol, email",
         [m.negocio_id]
@@ -156,11 +157,17 @@ app.post("/miembros", async (c) => {
     if (!m || m.rol !== "admin") return c.json({ error: "Sin permiso" }, 403);
     const { email, nombre } = await c.req.json<{ email: string; nombre?: string }>();
     const emailLimpio = (email || "").trim().toLowerCase();
-    if (!emailLimpio) return c.json({ error: "Email requerido" }, 400);
-    await pool.query(
-        "insert into miembros (negocio_id, email, nombre, rol) values ($1, $2, $3, 'vendedor')",
-        [m.negocio_id, emailLimpio, (nombre || "").trim()]
-    );
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLimpio)) {
+        return c.json({ error: "Email inválido" }, 400);
+    }
+    try {
+        await pool.query(
+            "insert into miembros (negocio_id, email, nombre, rol) values ($1, $2, $3, 'vendedor')",
+            [m.negocio_id, emailLimpio, (nombre || "").trim()]
+        );
+    } catch {
+        return c.json({ error: "Ese email ya está en el equipo" }, 409);
+    }
     return c.json({ ok: true });
 });
 
@@ -242,7 +249,7 @@ app.get("/estado", async (c) => {
             ...(cierre.resumen ? { resumenCaja: cierre.resumen } : {}),
         })),
         config: Object.fromEntries(cf.rows.map((r) => [r.clave, r.valor])),
-        miembros: mb.rows,
+        miembros: esAdmin ? mb.rows : [],
         remotoVacio:
             v.rows.length === 0 &&
             p.rows.length === 0 &&
@@ -261,7 +268,32 @@ app.post("/subir-todo", async (c) => {
 
     const client = await pool.connect();
     try {
+        let historial = estado.historial || [];
+        let ventasTodas = [
+            ...(estado.ventas || []),
+            ...historial.flatMap((d: any) => (d.ventas || []).map((v: any) => ({ ...v, cierreId: d.id }))),
+        ];
+        let gastosTodos = [
+            ...(estado.gastos || []),
+            ...historial.flatMap((d: any) => (d.gastos || []).map((g: any) => ({ ...g, cierreId: d.id }))),
+        ];
+
         await client.query("begin");
+
+        if (!esAdmin) {
+            const [ev, eg, ec] = await Promise.all([
+                client.query("select id, vendedor_id from ventas where negocio_id = $1 and id = any($2)", [nid, ventasTodas.map((v: any) => v.id)]),
+                client.query("select id, vendedor_id from gastos where negocio_id = $1 and id = any($2)", [nid, gastosTodos.map((g: any) => g.id)]),
+                client.query("select id, vendedor_id from cierres where negocio_id = $1 and id = any($2)", [nid, historial.map((d: any) => d.id)]),
+            ]);
+            const ajenos = (rows: any[]) => new Set(rows.filter((r) => r.vendedor_id !== uid).map((r) => r.id));
+            const vAjeno = ajenos(ev.rows);
+            const gAjeno = ajenos(eg.rows);
+            const cAjeno = ajenos(ec.rows);
+            ventasTodas = ventasTodas.filter((v: any) => !vAjeno.has(v.id) && !(v.cierreId && cAjeno.has(v.cierreId)));
+            gastosTodos = gastosTodos.filter((g: any) => !gAjeno.has(g.id) && !(g.cierreId && cAjeno.has(g.cierreId)));
+            historial = historial.filter((d: any) => !cAjeno.has(d.id));
+        }
 
         if (esAdmin) {
             for (const [id, p] of Object.entries<any>(estado.productos || {})) {
@@ -288,7 +320,6 @@ app.post("/subir-todo", async (c) => {
             }
         }
 
-        const historial = estado.historial || [];
         for (const d of historial) {
             const vid = esAdmin ? (d.vendedorId ?? uid) : uid;
             await client.query(
@@ -301,10 +332,6 @@ app.post("/subir-todo", async (c) => {
             );
         }
 
-        const ventasTodas = [
-            ...(estado.ventas || []),
-            ...historial.flatMap((d: any) => (d.ventas || []).map((v: any) => ({ ...v, cierreId: d.id }))),
-        ];
         for (const v of ventasTodas) {
             const vid = esAdmin ? (v.vendedorId ?? uid) : uid;
             await client.query(
@@ -329,10 +356,6 @@ app.post("/subir-todo", async (c) => {
             }
         }
 
-        const gastosTodos = [
-            ...(estado.gastos || []),
-            ...historial.flatMap((d: any) => (d.gastos || []).map((g: any) => ({ ...g, cierreId: d.id }))),
-        ];
         for (const g of gastosTodos) {
             const vid = esAdmin ? (g.vendedorId ?? uid) : uid;
             await client.query(
@@ -369,7 +392,8 @@ app.post("/subir-todo", async (c) => {
         return c.json({ ok: true });
     } catch (e: any) {
         await client.query("rollback");
-        return c.json({ error: e.message || "Error en subirTodo" }, 500);
+        console.error(e);
+        return c.json({ error: "Error en subirTodo" }, 500);
     } finally {
         client.release();
     }
@@ -386,6 +410,16 @@ app.post("/ventas", async (c) => {
     const client = await pool.connect();
     try {
         await client.query("begin");
+        if (m.rol !== "admin") {
+            const { rows } = await client.query(
+                "select vendedor_id from ventas where negocio_id = $1 and id = $2",
+                [nid, venta.id]
+            );
+            if (rows[0] && rows[0].vendedor_id !== uid) {
+                await client.query("rollback");
+                return c.json({ error: "Sin permiso" }, 403);
+            }
+        }
         await client.query(
             `insert into ventas (negocio_id, vendedor_id, id, fecha, pago, cliente, era_fiado, total, cierre_id)
              values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
@@ -410,7 +444,8 @@ app.post("/ventas", async (c) => {
         return c.json({ ok: true });
     } catch (e: any) {
         await client.query("rollback");
-        return c.json({ error: e.message }, 500);
+        console.error(e);
+        return c.json({ error: "Error interno" }, 500);
     } finally {
         client.release();
     }
@@ -479,10 +514,21 @@ app.post("/cierres", async (c) => {
     const { cierre, ventasDelCierre = [], gastosDelCierre = [], fiadosPendientesIds = [] } =
         await c.req.json<any>();
     const vid = m.rol === "admin" ? (cierre.vendedorId ?? uid) : uid;
+    const esAdmin = m.rol === "admin";
 
     const client = await pool.connect();
     try {
         await client.query("begin");
+        if (!esAdmin) {
+            const { rows } = await client.query(
+                "select vendedor_id from cierres where negocio_id = $1 and id = $2",
+                [nid, cierre.id]
+            );
+            if (rows[0] && rows[0].vendedor_id !== uid) {
+                await client.query("rollback");
+                return c.json({ error: "Sin permiso" }, 403);
+            }
+        }
         await client.query(
             `insert into cierres (negocio_id, vendedor_id, id, fecha, resumen)
              values ($1, $2, $3, $4, $5)
@@ -491,29 +537,40 @@ app.post("/cierres", async (c) => {
                resumen = excluded.resumen`,
             [nid, vid, cierre.id, cierre.cierre, cierre.resumenCaja ? JSON.stringify(cierre.resumenCaja) : null]
         );
+        const filtroV = esAdmin ? "" : " and vendedor_id = $4";
+        const pv = esAdmin
+            ? [cierre.id, nid, ventasDelCierre]
+            : [cierre.id, nid, ventasDelCierre, uid];
         if (ventasDelCierre.length) {
             await client.query(
-                "update ventas set cierre_id = $1 where negocio_id = $2 and id = any($3)",
-                [cierre.id, nid, ventasDelCierre]
+                `update ventas set cierre_id = $1 where negocio_id = $2 and id = any($3)${filtroV}`,
+                pv
             );
         }
+        const pf = esAdmin
+            ? [nid, fiadosPendientesIds]
+            : [nid, fiadosPendientesIds, uid];
         if (fiadosPendientesIds.length) {
             await client.query(
-                "update ventas set cierre_id = null where negocio_id = $1 and id = any($2)",
-                [nid, fiadosPendientesIds]
+                `update ventas set cierre_id = null where negocio_id = $1 and id = any($2)${esAdmin ? "" : " and vendedor_id = $3"}`,
+                pf
             );
         }
+        const pg = esAdmin
+            ? [cierre.id, nid, gastosDelCierre]
+            : [cierre.id, nid, gastosDelCierre, uid];
         if (gastosDelCierre.length) {
             await client.query(
-                "update gastos set cierre_id = $1 where negocio_id = $2 and id = any($3)",
-                [cierre.id, nid, gastosDelCierre]
+                `update gastos set cierre_id = $1 where negocio_id = $2 and id = any($3)${filtroV}`,
+                pg
             );
         }
         await client.query("commit");
         return c.json({ ok: true });
     } catch (e: any) {
         await client.query("rollback");
-        return c.json({ error: e.message }, 500);
+        console.error(e);
+        return c.json({ error: "Error interno" }, 500);
     } finally {
         client.release();
     }
@@ -525,6 +582,15 @@ app.post("/gastos", async (c) => {
     const { uid } = c.get("user");
     const { gasto } = await c.req.json<{ gasto: any }>();
     const vid = m.rol === "admin" ? (gasto.vendedorId ?? uid) : uid;
+    if (m.rol !== "admin") {
+        const { rows } = await pool.query(
+            "select vendedor_id from gastos where negocio_id = $1 and id = $2",
+            [m.negocio_id, gasto.id]
+        );
+        if (rows[0] && rows[0].vendedor_id !== uid) {
+            return c.json({ error: "Sin permiso" }, 403);
+        }
+    }
     await pool.query(
         `insert into gastos (negocio_id, vendedor_id, id, fecha, descripcion, monto, cierre_id)
          values ($1, $2, $3, $4, $5, $6, $7)
