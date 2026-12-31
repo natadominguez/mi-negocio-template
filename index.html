@@ -22,19 +22,19 @@
     </script>
 </head>
 
-<body class="min-h-screen bg-[#E7E5E4] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 flex flex-col font-sans">
-    <header class="bg-zinc-950 dark:bg-black text-zinc-100 border-b-2 border-[#37F712]">
-        <div class="max-w-3xl mx-auto px-3 py-4">
+<body class="min-h-screen bg-mono-surface text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 flex flex-col font-sans">
+    <header class="bg-zinc-950 dark:bg-black text-zinc-100 border-b-2 border-mono-primary">
+        <div class="max-w-3xl lg:max-w-6xl mx-auto px-3 sm:px-6 py-4">
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <h1 id="nombre-negocio" class="text-2xl sm:text-5xl font-bold tracking-tight text-[#37F712]">Mi Negocio</h1>
+                    <h1 id="nombre-negocio" class="text-2xl sm:text-5xl font-bold tracking-tight text-mono-primary">Mi Negocio</h1>
                     <p class="font-mono text-xs uppercase tracking-wider text-zinc-400 mt-1">Registro de ventas</p>
-                    <p id="sync-estado" class="font-mono text-xs text-[#37F712] mt-1"></p>
+                    <p id="sync-estado" class="font-mono text-xs text-mono-primary mt-1"></p>
                     <p id="usuario-info" class="hidden font-mono text-xs text-zinc-400 mt-0.5"></p>
                 </div>
                 <div class="flex items-center gap-1">
                     <button id="btn-tema" type="button" aria-label="Cambiar tema"
-                        class="rounded p-2 text-zinc-300 hover:text-[#37F712] hover:bg-zinc-900 transition-colors">
+                        class="rounded p-2 text-zinc-300 hover:text-mono-primary hover:bg-zinc-900 transition-colors">
                         <svg id="icono-luna" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -47,7 +47,7 @@
                         </svg>
                     </button>
                     <button id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false"
-                        class="sm:hidden rounded p-2 text-zinc-300 hover:text-[#37F712] hover:bg-zinc-900 transition-colors">
+                        class="sm:hidden rounded p-2 text-zinc-300 hover:text-mono-primary hover:bg-zinc-900 transition-colors">
                         <svg id="icono-menu" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -61,49 +61,49 @@
             </div>
             <nav id="menu" class="hidden flex-col gap-1.5 mt-4 sm:flex sm:flex-row">
                 <a href="#registrar" data-vista="registrar"
-                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-[#37F712] hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_#37F712] active:translate-y-0 transition-all duration-150 ease-out">
+                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-mono-primary hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_var(--color-mono-primary)] active:translate-y-0 transition-all duration-150 ease-out">
                     Registrar
                 </a>
                 <a href="#ventas" data-vista="ventas"
-                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-[#37F712] hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_#37F712] active:translate-y-0 transition-all duration-150 ease-out">
+                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-mono-primary hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_var(--color-mono-primary)] active:translate-y-0 transition-all duration-150 ease-out">
                     Ventas
                 </a>
                 <a href="#productos" data-vista="productos" data-solo-admin
-                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-[#37F712] hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_#37F712] active:translate-y-0 transition-all duration-150 ease-out">
+                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-mono-primary hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_var(--color-mono-primary)] active:translate-y-0 transition-all duration-150 ease-out">
                     Productos
                 </a>
                 <a href="#dashboard" data-vista="dashboard" data-solo-admin
-                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-[#37F712] hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_#37F712] active:translate-y-0 transition-all duration-150 ease-out">
+                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-mono-primary hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_var(--color-mono-primary)] active:translate-y-0 transition-all duration-150 ease-out">
                     Dashboard
                 </a>
                 <a href="#equipo" data-vista="equipo" data-solo-admin
-                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-[#37F712] hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_#37F712] active:translate-y-0 transition-all duration-150 ease-out">
+                    class="nav-link cursor-pointer rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-mono-primary hover:bg-zinc-900 hover:-translate-y-0.5 hover:shadow-[0_2px_0_0_var(--color-mono-primary)] active:translate-y-0 transition-all duration-150 ease-out">
                     Equipo
                 </a>
             </nav>
         </div>
     </header>
 
-    <main class="flex-1 w-full max-w-3xl mx-auto px-3 py-5">
+    <main class="flex-1 w-full max-w-3xl lg:max-w-6xl mx-auto px-3 sm:px-6 py-5">
 
         <div id="vista-onboarding" class="hidden space-y-4">
             <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
                 <h2 class="text-lg font-bold mb-1">¡Bienvenido! Configuremos tu negocio</h2>
-                <p class="text-xs text-[#78716B] dark:text-zinc-400 mb-4">Cargá tus productos una sola vez y empezá a registrar ventas.</p>
+                <p class="text-xs text-mono-text dark:text-zinc-400 mb-4">Cargá tus productos una sola vez y empezá a registrar ventas.</p>
 
                 <div class="mb-3">
-                    <label for="onb-negocio" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Nombre del negocio</label>
+                    <label for="onb-negocio" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Nombre del negocio</label>
                     <input id="onb-negocio" type="text" placeholder="ej. Empanadas La Esquina"
-                        class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                        class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                 </div>
 
                 <div class="mb-4">
-                    <label for="onb-alias" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Alias para transferencias <span class="font-normal normal-case">(opcional)</span></label>
+                    <label for="onb-alias" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Alias para transferencias <span class="font-normal normal-case">(opcional)</span></label>
                     <input id="onb-alias" type="text" placeholder="ej. negocio.ventas.mp"
-                        class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                        class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                 </div>
 
-                <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-2">Tus productos</p>
+                <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-2">Tus productos</p>
                 <div id="onb-productos" class="space-y-2"></div>
 
                 <button id="btn-onb-agregar" type="button"
@@ -111,10 +111,10 @@
                     + Agregar producto
                 </button>
 
-                <p id="mensaje-onboarding" class="hidden mt-3 text-xs text-[#FF2157]"></p>
+                <p id="mensaje-onboarding" class="hidden mt-3 text-xs text-mono-danger"></p>
 
                 <button id="btn-comenzar" type="button"
-                    class="mt-4 w-full rounded bg-[#37F712] px-4 py-2.5 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
+                    class="mt-4 w-full rounded bg-mono-primary px-4 py-2.5 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
                     Comenzar
                 </button>
             </section>
@@ -132,25 +132,25 @@
                         Crear cuenta
                     </button>
                 </div>
-                <p id="login-ayuda" class="text-xs text-[#78716B] dark:text-zinc-400 mb-4">Si sos vendedor, entrá con el email que te cargó el admin.</p>
+                <p id="login-ayuda" class="text-xs text-mono-text dark:text-zinc-400 mb-4">Si sos vendedor, entrá con el email que te cargó el admin.</p>
                 <form id="form-login" class="space-y-3">
                     <div>
-                        <label for="login-email" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Email</label>
+                        <label for="login-email" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Email</label>
                         <input id="login-email" type="email" required autocomplete="email"
-                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                     </div>
                     <div>
-                        <label for="login-password" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Contraseña</label>
+                        <label for="login-password" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Contraseña</label>
                         <input id="login-password" type="password" required autocomplete="current-password" minlength="6"
-                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                     </div>
-                    <p id="mensaje-login" class="hidden text-xs text-[#FF2157]"></p>
+                    <p id="mensaje-login" class="hidden text-xs text-mono-danger"></p>
                     <button type="submit" id="btn-login-submit"
-                        class="w-full rounded bg-[#37F712] px-4 py-2 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
+                        class="w-full rounded bg-mono-primary px-4 py-2 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
                         Entrar
                     </button>
                     <button id="btn-cancelar-login" type="button"
-                        class="w-full font-mono text-xs text-[#78716B] dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+                        class="w-full font-mono text-xs text-mono-text dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
                         Volver sin sincronizar
                     </button>
                 </form>
@@ -158,26 +158,27 @@
 
             <section id="panel-crear-negocio" class="hidden bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4 max-w-md mx-auto">
                 <h2 class="text-lg font-bold mb-1">Creá tu negocio</h2>
-                <p class="text-xs text-[#78716B] dark:text-zinc-400 mb-4">Tu cuenta no está asociada a ningún negocio todavía. Si sos el dueño, crealo acá; si sos vendedor, pedile al admin que cargue tu email en Equipo y volvé a entrar.</p>
+                <p class="text-xs text-mono-text dark:text-zinc-400 mb-4">Tu cuenta no está asociada a ningún negocio todavía. Si sos el dueño, crealo acá; si sos vendedor, pedile al admin que cargue tu email en Equipo y volvé a entrar.</p>
                 <div class="flex flex-col sm:flex-row gap-2">
                     <input id="input-crear-negocio" type="text" placeholder="Nombre del negocio"
-                        class="flex-1 rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                        class="flex-1 rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                     <button id="btn-crear-negocio" type="button"
-                        class="rounded bg-[#37F712] px-4 py-1.5 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
+                        class="rounded bg-mono-primary px-4 py-1.5 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
                         Crear
                     </button>
                 </div>
-                <p id="mensaje-negocio" class="hidden mt-2 text-xs text-[#FF2157]"></p>
+                <p id="mensaje-negocio" class="hidden mt-2 text-xs text-mono-danger"></p>
             </section>
         </div>
 
-        <div id="vista-registrar" class="hidden space-y-4">
-            <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
+        <div id="vista-registrar" class="hidden">
+            <div class="flex flex-col gap-4 lg:grid lg:grid-cols-3">
+            <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4 lg:col-span-2">
                 <h2 class="text-base font-bold mb-2">Registrar venta</h2>
                 <div id="order-pad" class="divide-y divide-zinc-200 dark:divide-zinc-800"></div>
 
                 <div class="mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-2">Método de pago</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-2">Método de pago</p>
                     <div class="flex gap-2">
                         <button type="button" data-pago="efectivo"
                             class="btn-pago flex-1 rounded border px-2.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors">
@@ -194,43 +195,43 @@
                     </div>
                 </div>
 
-                <div id="tarjeta-alias" class="hidden mt-3 rounded bg-[#00A6F4]/10 border border-[#00A6F4]/40 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#00A6F4] mb-1">Alias para transferencia</p>
+                <div id="tarjeta-alias" class="hidden mt-3 rounded bg-mono-secondary/10 border border-mono-secondary/40 p-3">
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-secondary mb-1">Alias para transferencia</p>
                     <div class="flex items-center justify-between gap-2">
                         <p id="alias-texto" class="text-base font-bold text-zinc-900 dark:text-zinc-100 break-all">Sin configurar</p>
                         <div class="flex gap-1.5 shrink-0">
                             <button id="btn-copiar" type="button"
-                                class="rounded bg-[#00A6F4] px-2.5 py-1 font-mono text-xs font-semibold text-zinc-950 hover:brightness-95 disabled:opacity-40 transition-all">
+                                class="rounded bg-mono-secondary px-2.5 py-1 font-mono text-xs font-semibold text-zinc-950 hover:brightness-95 disabled:opacity-40 transition-all">
                                 Copiar
                             </button>
                             <button id="btn-editar-alias" type="button"
-                                class="rounded border border-[#00A6F4]/50 px-2.5 py-1 font-mono text-xs text-[#00A6F4] hover:bg-[#00A6F4]/10 transition-colors">
+                                class="rounded border border-mono-secondary/50 px-2.5 py-1 font-mono text-xs text-mono-secondary hover:bg-mono-secondary/10 transition-colors">
                                 Editar
                             </button>
                         </div>
                     </div>
                     <div id="editor-alias" class="hidden mt-2 flex gap-2">
                         <input id="input-alias" type="text" placeholder="ej. negocio.ventas.mp"
-                            class="flex-1 rounded border border-[#00A6F4]/50 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#00A6F4]">
+                            class="flex-1 rounded border border-mono-secondary/50 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-secondary">
                         <button id="btn-guardar-alias" type="button"
-                            class="rounded bg-[#00A6F4] px-3 py-1.5 text-xs font-bold text-zinc-950 hover:brightness-95 transition-all">
+                            class="rounded bg-mono-secondary px-3 py-1.5 text-xs font-bold text-zinc-950 hover:brightness-95 transition-all">
                             Guardar
                         </button>
                     </div>
                 </div>
 
                 <div id="campo-cliente" class="hidden mt-3">
-                    <label for="cliente" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">¿A nombre de quién queda el fiado?</label>
+                    <label for="cliente" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">¿A nombre de quién queda el fiado?</label>
                     <input id="cliente" type="text" placeholder="ej. Doña María"
-                        class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                        class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                 </div>
 
-                <p id="mensaje-error" class="hidden mt-2 text-xs text-[#FF2157]"></p>
+                <p id="mensaje-error" class="hidden mt-2 text-xs text-mono-danger"></p>
 
                 <div class="flex items-center justify-between mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-                    <p class="text-base">Total <span id="total-pedido" class="font-bold text-[#00A63D] dark:text-[#37F712]">$0</span></p>
+                    <p class="text-base">Total <span id="total-pedido" class="font-bold text-mono-success dark:text-mono-primary">$0</span></p>
                     <button id="btn-registrar" type="button" disabled
-                        class="rounded bg-[#37F712] px-5 py-2 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                        class="rounded bg-mono-primary px-5 py-2 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
                         Registrar
                     </button>
                 </div>
@@ -238,15 +239,17 @@
 
             <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
                 <h2 class="text-base font-bold mb-1">Resumen de hoy</h2>
-                <p class="text-xs text-[#78716B] dark:text-zinc-400">
+                <p class="text-xs text-mono-text dark:text-zinc-400">
                     <span id="resumen-unidades" class="font-bold text-zinc-900 dark:text-zinc-100">0</span> unidades ·
-                    <span id="resumen-total" class="font-bold text-[#00A63D] dark:text-[#37F712]">$0</span> vendidos
+                    <span id="resumen-total" class="font-bold text-mono-success dark:text-mono-primary">$0</span> vendidos
                 </p>
             </section>
+            </div>
         </div>
 
-        <div id="vista-ventas" class="hidden space-y-4">
-            <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
+        <div id="vista-ventas" class="hidden">
+            <div class="flex flex-col gap-4 lg:grid lg:grid-cols-2">
+            <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4 lg:col-span-2">
                 <div class="flex items-center justify-between mb-3">
                     <h2 id="titulo-ventas" class="text-base font-bold">Ventas del día</h2>
                     <div class="flex gap-2">
@@ -255,18 +258,18 @@
                             + Nueva
                         </a>
                         <button id="btn-cerrar" type="button"
-                            class="font-mono text-xs uppercase tracking-wider rounded bg-[#37F712] px-2.5 py-1.5 text-zinc-950 font-bold hover:brightness-95 transition-all">
+                            class="font-mono text-xs uppercase tracking-wider rounded bg-mono-primary px-2.5 py-1.5 text-zinc-950 font-bold hover:brightness-95 transition-all">
                             Cerrar día
                         </button>
                     </div>
                 </div>
 
-                <p id="sin-ventas" class="text-[#78716B] dark:text-zinc-400 text-xs py-4 text-center">Aún no hay ventas registradas.</p>
+                <p id="sin-ventas" class="text-mono-text dark:text-zinc-400 text-xs py-4 text-center">Aún no hay ventas registradas.</p>
 
                 <div id="contenedor-tabla" class="hidden overflow-x-auto">
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="border-b border-zinc-300 dark:border-zinc-700 text-left font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">
+                            <tr class="border-b border-zinc-300 dark:border-zinc-700 text-left font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">
                                 <th class="py-1.5 pr-3 font-medium">Hora</th>
                                 <th class="py-1.5 pr-3 font-medium">Detalle</th>
                                 <th class="py-1.5 pr-3 font-medium text-right">Uds</th>
@@ -279,21 +282,21 @@
                 </div>
             </section>
 
-            <section class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 lg:col-span-2">
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Efectivo</p>
-                    <p id="sum-efectivo" class="text-xl font-bold mt-1 text-[#00A63D] dark:text-[#37F712]">$0</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Efectivo</p>
+                    <p id="sum-efectivo" class="text-xl font-bold mt-1 text-mono-success dark:text-mono-primary">$0</p>
                 </div>
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Transf.</p>
-                    <p id="sum-transf" class="text-xl font-bold mt-1 text-[#00A6F4]">$0</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Transf.</p>
+                    <p id="sum-transf" class="text-xl font-bold mt-1 text-mono-secondary">$0</p>
                 </div>
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Por cobrar</p>
-                    <p id="sum-cobrar" class="text-xl font-bold mt-1 text-[#FF2157]">$0</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Por cobrar</p>
+                    <p id="sum-cobrar" class="text-xl font-bold mt-1 text-mono-danger">$0</p>
                 </div>
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Unidades</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Unidades</p>
                     <p id="total-unidades" class="text-xl font-bold mt-1">0</p>
                 </div>
             </section>
@@ -303,9 +306,9 @@
 
                 <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
                     <div class="flex-1">
-                        <label for="capital-hoy" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Capital inicial</label>
+                        <label for="capital-hoy" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Capital inicial</label>
                         <input id="capital-hoy" type="number" min="0" step="1" placeholder="0"
-                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                     </div>
                     <button id="btn-guardar-capital" type="button"
                         class="rounded border border-zinc-400 dark:border-zinc-700 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
@@ -314,17 +317,17 @@
                 </div>
 
                 <div class="mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800">
-                    <h3 class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-2">Gastos</h3>
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-2">Gastos</h3>
                     <form id="form-gasto" class="flex flex-col sm:flex-row gap-2 sm:items-end">
                         <div class="flex-1">
-                            <label for="gasto-desc" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Descripción</label>
+                            <label for="gasto-desc" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Descripción</label>
                             <input id="gasto-desc" type="text" required placeholder="ej. Hielo, bolsas, nafta"
-                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                         </div>
                         <div class="w-full sm:w-32">
-                            <label for="gasto-monto" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Monto</label>
+                            <label for="gasto-monto" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Monto</label>
                             <input id="gasto-monto" type="number" min="1" step="1" required placeholder="500"
-                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                         </div>
                         <button type="submit"
                             class="rounded bg-zinc-900 dark:bg-zinc-100 px-3 py-1.5 font-mono text-xs uppercase tracking-wider font-bold text-white dark:text-zinc-950 hover:opacity-90 transition-opacity">
@@ -336,28 +339,28 @@
 
                 <div class="mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800 grid grid-cols-2 sm:grid-cols-3 gap-2">
                     <div>
-                        <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Monto inicial</p>
+                        <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Monto inicial</p>
                         <p id="caja-capital" class="text-base font-bold">$0</p>
                     </div>
                     <div>
-                        <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Ganancias (efectivo)</p>
-                        <p id="caja-efectivo" class="text-base font-bold text-[#00A63D] dark:text-[#37F712]">$0</p>
+                        <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Ganancias (efectivo)</p>
+                        <p id="caja-efectivo" class="text-base font-bold text-mono-success dark:text-mono-primary">$0</p>
                     </div>
                     <div>
-                        <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Gastos</p>
-                        <p id="caja-gastos" class="text-base font-bold text-[#FF2157]">$0</p>
+                        <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Gastos</p>
+                        <p id="caja-gastos" class="text-base font-bold text-mono-danger">$0</p>
                     </div>
                     <div>
-                        <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Falta cobrar</p>
-                        <p id="caja-faltacobrar" class="text-base font-bold text-[#FE9900]">$0</p>
+                        <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Falta cobrar</p>
+                        <p id="caja-faltacobrar" class="text-base font-bold text-mono-warning">$0</p>
                     </div>
                     <div>
-                        <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Transferencias</p>
-                        <p id="caja-transferencias" class="text-base font-bold text-[#00A6F4]">$0</p>
+                        <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Transferencias</p>
+                        <p id="caja-transferencias" class="text-base font-bold text-mono-secondary">$0</p>
                     </div>
                     <div>
-                        <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">Caja final</p>
-                        <p id="caja-esperado" class="text-base font-bold text-[#00A63D] dark:text-[#37F712]">$0</p>
+                        <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">Caja final</p>
+                        <p id="caja-esperado" class="text-base font-bold text-mono-success dark:text-mono-primary">$0</p>
                     </div>
                 </div>
             </section>
@@ -365,12 +368,12 @@
             <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
                 <h2 class="text-base font-bold mb-3">Historial de cierres</h2>
 
-                <p id="sin-historial" class="text-[#78716B] dark:text-zinc-400 text-xs py-4 text-center">Aún no hay días cerrados.</p>
+                <p id="sin-historial" class="text-mono-text dark:text-zinc-400 text-xs py-4 text-center">Aún no hay días cerrados.</p>
 
                 <div id="contenedor-historial" class="hidden overflow-x-auto">
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="border-b border-zinc-300 dark:border-zinc-700 text-left font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">
+                            <tr class="border-b border-zinc-300 dark:border-zinc-700 text-left font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">
                                 <th class="py-1.5 pr-3 font-medium">Cierre</th>
                                 <th class="py-1.5 pr-3 font-medium text-right">Ventas</th>
                                 <th class="py-1.5 pr-3 font-medium text-right">Uds</th>
@@ -383,11 +386,11 @@
                 </div>
             </section>
 
-            <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
+            <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4 lg:col-span-2">
                 <h2 class="text-base font-bold mb-2">Datos</h2>
                 <div class="flex flex-col sm:flex-row flex-wrap gap-2">
                     <button id="btn-sync" type="button"
-                        class="rounded bg-[#37F712] px-3 py-1.5 font-mono text-xs uppercase tracking-wider font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
+                        class="rounded bg-mono-primary px-3 py-1.5 font-mono text-xs uppercase tracking-wider font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
                         Sincronizar ahora
                     </button>
                     <button id="btn-export-json" type="button"
@@ -404,64 +407,66 @@
                     </button>
                     <input id="input-import" type="file" accept=".json,application/json" class="hidden">
                 </div>
-                <p class="text-xs text-[#78716B] dark:text-zinc-400 mt-2">El respaldo JSON permite restaurar o migrar los datos; el CSV abre directo en Excel.</p>
+                <p class="text-xs text-mono-text dark:text-zinc-400 mt-2">El respaldo JSON permite restaurar o migrar los datos; el CSV abre directo en Excel.</p>
 
                 <div class="mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row gap-2 sm:items-end" data-solo-admin>
                     <div class="flex-1">
-                        <label for="input-negocio" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Nombre del negocio</label>
+                        <label for="input-negocio" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Nombre del negocio</label>
                         <input id="input-negocio" type="text"
-                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                     </div>
                     <button id="btn-guardar-negocio" type="button"
-                        class="rounded bg-[#37F712] px-3 py-1.5 font-mono text-xs uppercase tracking-wider font-bold text-zinc-950 hover:brightness-95 transition-all">
+                        class="rounded bg-mono-primary px-3 py-1.5 font-mono text-xs uppercase tracking-wider font-bold text-zinc-950 hover:brightness-95 transition-all">
                         Guardar
                     </button>
                 </div>
 
                 <button id="btn-logout" type="button"
-                    class="hidden mt-3 font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 hover:text-[#FF2157] transition-colors">
+                    class="hidden mt-3 font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 hover:text-mono-danger transition-colors">
                     Cerrar sesión
                 </button>
             </section>
+            </div>
         </div>
 
-        <div id="vista-productos" class="hidden space-y-4">
+        <div id="vista-productos" class="hidden">
+            <div class="flex flex-col gap-4 lg:grid lg:grid-cols-3">
             <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
                 <h2 id="titulo-form-producto" class="text-base font-bold mb-3">Nuevo producto</h2>
                 <form id="form-producto" class="flex flex-col gap-3">
                     <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
                         <div class="flex-1">
-                            <label for="prod-nombre" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Nombre</label>
+                            <label for="prod-nombre" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Nombre</label>
                             <input id="prod-nombre" type="text" required placeholder="ej. Bollo integral"
-                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                         </div>
                         <div class="w-full sm:w-28">
-                            <label for="prod-precio" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Precio</label>
+                            <label for="prod-precio" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Precio</label>
                             <input id="prod-precio" type="number" min="0" step="1" required placeholder="1300"
-                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                         </div>
                         <div class="w-full sm:w-24">
-                            <label for="prod-stock" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Stock</label>
+                            <label for="prod-stock" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Stock</label>
                             <input id="prod-stock" type="number" min="0" step="1" required placeholder="0"
-                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                                class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                         </div>
                         <div class="flex items-center gap-2 py-1.5">
-                            <input id="prod-es-promo" type="checkbox" class="rounded border-zinc-400 dark:border-zinc-700 accent-[#37F712]">
-                            <label for="prod-es-promo" class="font-mono text-xs text-[#78716B] dark:text-zinc-400">Es promo/pack</label>
+                            <input id="prod-es-promo" type="checkbox" class="rounded border-zinc-400 dark:border-zinc-700 accent-mono-primary">
+                            <label for="prod-es-promo" class="font-mono text-xs text-mono-text dark:text-zinc-400">Es promo/pack</label>
                         </div>
                     </div>
                     <div id="seccion-consumo" class="hidden">
-                        <label for="prod-consumo" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Componentes (formato: productoId:cantidad, uno por línea)</label>
+                        <label for="prod-consumo" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Componentes (formato: productoId:cantidad, uno por línea)</label>
                         <textarea id="prod-consumo" rows="3" placeholder="bollo:2&#10;maicenita:3"
-                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712] text-sm font-mono"></textarea>
+                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary text-sm font-mono"></textarea>
                         <button type="button" id="btn-calcular-precio"
-                            class="mt-1.5 font-mono text-xs text-[#00A6F4] hover:underline">
+                            class="mt-1.5 font-mono text-xs text-mono-secondary hover:underline">
                             Calcular precio desde componentes
                         </button>
                     </div>
                     <div class="flex gap-2">
                         <button type="submit"
-                            class="rounded bg-[#37F712] px-4 py-1.5 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
+                            class="rounded bg-mono-primary px-4 py-1.5 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
                             <span id="btn-form-producto-texto">Agregar</span>
                         </button>
                         <button type="button" id="btn-cancelar-edicion"
@@ -470,16 +475,16 @@
                         </button>
                     </div>
                 </form>
-                <p id="mensaje-producto" class="hidden mt-2 text-xs text-[#FF2157]"></p>
+                <p id="mensaje-producto" class="hidden mt-2 text-xs text-mono-danger"></p>
             </section>
 
-            <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
+            <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4 lg:col-span-2">
                 <h2 class="text-base font-bold mb-3">Catálogo</h2>
-                <p id="sin-productos-catalogo" class="text-[#78716B] dark:text-zinc-400 text-xs py-4 text-center">No hay productos cargados.</p>
+                <p id="sin-productos-catalogo" class="text-mono-text dark:text-zinc-400 text-xs py-4 text-center">No hay productos cargados.</p>
                 <div id="contenedor-catalogo" class="hidden overflow-x-auto">
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="border-b border-zinc-300 dark:border-zinc-700 text-left font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">
+                            <tr class="border-b border-zinc-300 dark:border-zinc-700 text-left font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">
                                 <th class="py-1.5 pr-3 font-medium">Producto</th>
                                 <th class="py-1.5 pr-3 font-medium text-right">Precio</th>
                                 <th class="py-1.5 pr-3 font-medium text-right">Stock</th>
@@ -490,15 +495,17 @@
                     </table>
                 </div>
             </section>
+            </div>
         </div>
 
-        <div id="vista-dashboard" class="hidden space-y-4">
+        <div id="vista-dashboard" class="hidden">
+            <div class="flex flex-col gap-4 lg:grid lg:grid-cols-2">
             <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
                 <div class="flex flex-wrap items-end gap-2">
                     <div>
-                        <label for="dash-periodo" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Período</label>
+                        <label for="dash-periodo" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Período</label>
                         <select id="dash-periodo"
-                            class="rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                             <option value="hoy">Hoy</option>
                             <option value="mes" selected>Este mes</option>
                             <option value="otroMes">Otro mes…</option>
@@ -507,65 +514,65 @@
                         </select>
                     </div>
                     <div id="dash-mes-wrap" class="hidden">
-                        <label for="dash-mes" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Mes</label>
+                        <label for="dash-mes" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Mes</label>
                         <input id="dash-mes" type="month"
-                            class="rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                     </div>
                     <div id="dash-fecha-wrap" class="hidden">
-                        <label for="dash-fecha" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Día</label>
+                        <label for="dash-fecha" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Día</label>
                         <input id="dash-fecha" type="date"
-                            class="rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                     </div>
                     <div>
-                        <label for="dash-vendedor" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Vendedor</label>
+                        <label for="dash-vendedor" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Vendedor</label>
                         <select id="dash-vendedor"
-                            class="rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                             <option value="">Todos</option>
                         </select>
                     </div>
                 </div>
             </section>
 
-            <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 lg:col-span-2">
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 truncate">Facturación</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 truncate">Facturación</p>
                     <p id="dash-facturacion" class="text-lg font-bold mt-1">$0</p>
                 </div>
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 truncate">Efectivo</p>
-                    <p id="dash-efectivo" class="text-lg font-bold mt-1 text-[#00A63D] dark:text-[#37F712]">$0</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 truncate">Efectivo</p>
+                    <p id="dash-efectivo" class="text-lg font-bold mt-1 text-mono-success dark:text-mono-primary">$0</p>
                 </div>
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 truncate" title="Transferencias">Transf.</p>
-                    <p id="dash-transferencias" class="text-lg font-bold mt-1 text-[#00A6F4]">$0</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 truncate" title="Transferencias">Transf.</p>
+                    <p id="dash-transferencias" class="text-lg font-bold mt-1 text-mono-secondary">$0</p>
                 </div>
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 truncate">Fiados</p>
-                    <p id="dash-fiados" class="text-lg font-bold mt-1 text-[#FE9900]">$0</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 truncate">Fiados</p>
+                    <p id="dash-fiados" class="text-lg font-bold mt-1 text-mono-warning">$0</p>
                 </div>
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 truncate">Gastos</p>
-                    <p id="dash-gastos" class="text-lg font-bold mt-1 text-[#FF2157]">$0</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 truncate">Gastos</p>
+                    <p id="dash-gastos" class="text-lg font-bold mt-1 text-mono-danger">$0</p>
                 </div>
                 <div class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 truncate">Unidades</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 truncate">Unidades</p>
                     <p id="dash-unidades" class="text-lg font-bold mt-1">0</p>
                 </div>
             </section>
 
             <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
                 <h2 class="text-base font-bold mb-3">Productos más pedidos</h2>
-                <p id="sin-productos" class="text-[#78716B] dark:text-zinc-400 text-xs py-4 text-center">Sin datos aún.</p>
+                <p id="sin-productos" class="text-mono-text dark:text-zinc-400 text-xs py-4 text-center">Sin datos aún.</p>
                 <div id="lista-productos" class="space-y-3"></div>
             </section>
 
             <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
                 <h2 class="text-base font-bold mb-3">Días con más ventas</h2>
-                <p id="sin-dias" class="text-[#78716B] dark:text-zinc-400 text-xs py-4 text-center">Sin datos aún.</p>
+                <p id="sin-dias" class="text-mono-text dark:text-zinc-400 text-xs py-4 text-center">Sin datos aún.</p>
                 <div id="contenedor-dias" class="hidden overflow-x-auto">
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="border-b border-zinc-300 dark:border-zinc-700 text-left font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">
+                            <tr class="border-b border-zinc-300 dark:border-zinc-700 text-left font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">
                                 <th class="py-1.5 pr-3 font-medium">Fecha</th>
                                 <th class="py-1.5 pr-3 font-medium text-right">Ventas</th>
                                 <th class="py-1.5 pr-3 font-medium text-right">Uds</th>
@@ -576,41 +583,42 @@
                     </table>
                 </div>
             </section>
+            </div>
         </div>
 
-        <div id="vista-equipo" class="hidden space-y-4">
+        <div id="vista-equipo" class="hidden">
             <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
                 <h2 class="text-base font-bold mb-1">Equipo</h2>
-                <p class="text-xs text-[#78716B] dark:text-zinc-400 mb-4">Cargá el email de cada vendedor. Cuando esa persona se cree la cuenta con ese email, entra directo al negocio y solo ve sus ventas.</p>
+                <p class="text-xs text-mono-text dark:text-zinc-400 mb-4">Cargá el email de cada vendedor. Cuando esa persona se cree la cuenta con ese email, entra directo al negocio y solo ve sus ventas.</p>
 
                 <form id="form-miembro" class="flex flex-col sm:flex-row gap-2 sm:items-end">
                     <div class="flex-1">
-                        <label for="miembro-email" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Email</label>
+                        <label for="miembro-email" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Email</label>
                         <input id="miembro-email" type="email" required placeholder="juan@mail.com"
-                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                     </div>
                     <div class="flex-1">
-                        <label for="miembro-nombre" class="block font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400 mb-1">Nombre <span class="font-normal normal-case">(opcional)</span></label>
+                        <label for="miembro-nombre" class="block font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400 mb-1">Nombre <span class="font-normal normal-case">(opcional)</span></label>
                         <input id="miembro-nombre" type="text" placeholder="Juan"
-                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]">
+                            class="w-full rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
                     </div>
                     <button type="submit"
-                        class="rounded bg-[#37F712] px-4 py-1.5 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
+                        class="rounded bg-mono-primary px-4 py-1.5 text-sm font-bold text-zinc-950 hover:brightness-95 active:brightness-90 transition-all">
                         Agregar vendedor
                     </button>
                 </form>
-                <p id="mensaje-equipo" class="hidden mt-2 text-xs text-[#FF2157]"></p>
+                <p id="mensaje-equipo" class="hidden mt-2 text-xs text-mono-danger"></p>
 
                 <ul id="lista-miembros" class="mt-4 divide-y divide-zinc-200 dark:divide-zinc-800"></ul>
-                <p id="sin-miembros" class="text-[#78716B] dark:text-zinc-400 text-xs py-4 text-center">Todavía no hay vendedores cargados.</p>
+                <p id="sin-miembros" class="text-mono-text dark:text-zinc-400 text-xs py-4 text-center">Todavía no hay vendedores cargados.</p>
             </section>
         </div>
 
     </main>
 
     <footer class="border-t border-zinc-300 dark:border-zinc-800 py-3">
-        <p class="text-center font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-400">App de ventas para pequeños negocios</p>
-        <p class="text-center font-mono text-xs text-[#78716B] dark:text-zinc-400 mt-1">Realizado con ❤️ por Natanael Dominguez - Jujuy</p>
+        <p class="text-center font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">App de ventas para pequeños negocios</p>
+        <p class="text-center font-mono text-xs text-mono-text dark:text-zinc-400 mt-1">Realizado con ❤️ por Natanael Dominguez - Jujuy</p>
     </footer>
 
     <script src="neon-config.js"></script>

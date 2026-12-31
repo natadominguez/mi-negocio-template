@@ -1,4 +1,4 @@
-const CACHE = "ventas-template-v3";
+const CACHE = "ventas-template-v4";
 const ASSETS = [
     "./",
     "./index.html",

@@ -289,17 +289,17 @@ function badgePago(venta) {
     const base = "inline-block rounded px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider font-medium border";
     if (venta.pago === "transferencia") {
         badges.push(
-            `<span class="${base} bg-[#00A6F4]/15 text-[#00A6F4] border-[#00A6F4]/30">Transf.</span>`
+            `<span class="${base} bg-mono-secondary/15 text-mono-secondary border-mono-secondary/30">Transf.</span>`
         );
     }
     if (venta.pago === "fiado") {
         badges.push(
-            `<span class="${base} bg-[#FF2157]/15 text-[#FF2157] border-[#FF2157]/30">Fiado · ${esc(venta.cliente)}</span>`
+            `<span class="${base} bg-mono-danger/15 text-mono-danger border-mono-danger/30">Fiado · ${esc(venta.cliente)}</span>`
         );
     }
     if (venta.eraFiado) {
         badges.push(
-            `<span class="${base} bg-[#00A63D]/15 text-[#00A63D] dark:text-[#37F712] border-[#00A63D]/30">Fiado cobrado · ${esc(venta.cliente)}</span>`
+            `<span class="${base} bg-mono-success/15 text-mono-success dark:text-mono-primary border-mono-success/30">Fiado cobrado · ${esc(venta.cliente)}</span>`
         );
     }
     const vendedor = badgeVendedor(venta);
@@ -336,19 +336,19 @@ function renderOrderPad() {
         row.innerHTML = `
             <div>
                 <p class="font-bold text-sm">${esc(producto.nombre)}</p>
-                <p class="text-xs text-[#78716B] dark:text-zinc-400">
+                <p class="text-xs text-mono-text dark:text-zinc-400">
                     ${formatoMoneda(producto.precio)} c/u${producto.consume ? " · " + descripcionConsume(producto) : ""}
                 </p>
-                <p class="stock-info font-mono text-xs font-medium" data-id="${id}"></p>
+                <p class="stock-info font-mono text-xs font-medium" data-id="${esc(id)}"></p>
             </div>
             <div class="flex items-center gap-2">
-                <button type="button" data-id="${id}"
+                <button type="button" data-id="${esc(id)}"
                     class="btn-menos h-7 w-7 rounded border border-zinc-400 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-800 disabled:opacity-40 font-bold leading-none">
                     −
                 </button>
-                <span class="cantidad w-6 text-center font-bold" data-id="${id}">0</span>
-                <button type="button" data-id="${id}"
-                    class="btn-mas h-7 w-7 rounded bg-[#37F712] text-zinc-950 hover:brightness-95 disabled:opacity-40 font-bold leading-none">
+                <span class="cantidad w-6 text-center font-bold" data-id="${esc(id)}">0</span>
+                <button type="button" data-id="${esc(id)}"
+                    class="btn-mas h-7 w-7 rounded bg-mono-primary text-zinc-950 hover:brightness-95 disabled:opacity-40 font-bold leading-none">
                     +
                 </button>
             </div>`;
@@ -380,13 +380,13 @@ function actualizarPedido() {
         const stockInfo = orderPad.querySelector(`.stock-info[data-id="${CSS.escape(id)}"]`);
         if (disponible === 0) {
             stockInfo.textContent = "Sin stock";
-            stockInfo.className = "stock-info font-mono text-xs font-medium text-[#FF2157]";
+            stockInfo.className = "stock-info font-mono text-xs font-medium text-mono-danger";
         } else if (restante < STOCK_BAJO) {
             stockInfo.textContent = `Quedan ${restante}`;
-            stockInfo.className = "stock-info font-mono text-xs font-medium text-[#FF2157]";
+            stockInfo.className = "stock-info font-mono text-xs font-medium text-mono-danger";
         } else {
             stockInfo.textContent = `Stock: ${restante}`;
-            stockInfo.className = "stock-info font-mono text-xs font-medium text-[#78716B] dark:text-zinc-500";
+            stockInfo.className = "stock-info font-mono text-xs font-medium text-mono-text dark:text-zinc-500";
         }
 
         orderPad.querySelector(`.btn-mas[data-id="${CSS.escape(id)}"]`).disabled = restante <= 0;
@@ -402,8 +402,8 @@ function setPago(pago) {
     pagoActual = pago;
     btnPagos.forEach((btn) => {
         const activo = btn.dataset.pago === pago;
-        btn.classList.toggle("bg-[#37F712]", activo);
-        btn.classList.toggle("border-[#37F712]", activo);
+        btn.classList.toggle("bg-mono-primary", activo);
+        btn.classList.toggle("border-mono-primary", activo);
         btn.classList.toggle("text-zinc-950", activo);
         btn.classList.toggle("font-bold", activo);
         btn.classList.toggle("border-zinc-400", !activo);
@@ -565,8 +565,8 @@ function renderCaja() {
             <span class="text-zinc-800 dark:text-zinc-200">${esc(g.descripcion)} ${badgeVendedor(g)}</span>
             <span class="flex items-center gap-2">
                 <span class="font-bold">${formatoMoneda(g.monto)}</span>
-                <button type="button" data-id="${g.id}"
-                    class="btn-del-gasto text-[#FF2157] hover:underline font-mono text-xs font-medium">
+                <button type="button" data-id="${esc(g.id)}"
+                    class="btn-del-gasto text-mono-danger hover:underline font-mono text-xs font-medium">
                     Eliminar
                 </button>
             </span>`;
@@ -682,25 +682,25 @@ function renderizarVentas() {
         });
 
         let acciones = `
-            <button type="button" data-id="${venta.id}"
-                class="btn-eliminar text-[#FF2157] hover:underline font-mono text-xs font-medium">
+            <button type="button" data-id="${esc(venta.id)}"
+                class="btn-eliminar text-mono-danger hover:underline font-mono text-xs font-medium">
                 Eliminar
             </button>`;
         if (venta.pago === "fiado") {
             acciones =
                 cobrandoId === venta.id
                     ? `
-                <button type="button" data-id="${venta.id}" data-metodo="efectivo"
-                    class="btn-cobrar-metodo rounded bg-[#00A63D] px-2 py-1 font-mono text-xs font-bold text-white hover:brightness-95">
+                <button type="button" data-id="${esc(venta.id)}" data-metodo="efectivo"
+                    class="btn-cobrar-metodo rounded bg-mono-success px-2 py-1 font-mono text-xs font-bold text-white hover:brightness-95">
                     Efectivo
                 </button>
-                <button type="button" data-id="${venta.id}" data-metodo="transferencia"
-                    class="btn-cobrar-metodo ml-1 rounded bg-[#00A6F4] px-2 py-1 font-mono text-xs font-bold text-zinc-950 hover:brightness-95">
+                <button type="button" data-id="${esc(venta.id)}" data-metodo="transferencia"
+                    class="btn-cobrar-metodo ml-1 rounded bg-mono-secondary px-2 py-1 font-mono text-xs font-bold text-zinc-950 hover:brightness-95">
                     Transf.
                 </button>`
                     : `
-                <button type="button" data-id="${venta.id}"
-                    class="btn-cobrar mr-2 text-[#00A63D] dark:text-[#37F712] hover:underline font-mono text-xs font-medium">
+                <button type="button" data-id="${esc(venta.id)}"
+                    class="btn-cobrar mr-2 text-mono-success dark:text-mono-primary hover:underline font-mono text-xs font-medium">
                     Cobrar
                 </button>` + acciones;
         }
@@ -709,7 +709,7 @@ function renderizarVentas() {
         tr.className =
             "border-b border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/60";
         tr.innerHTML = `
-            <td class="py-2 pr-3 font-mono text-xs text-[#78716B] dark:text-zinc-400">${hora}</td>
+            <td class="py-2 pr-3 font-mono text-xs text-mono-text dark:text-zinc-400">${hora}</td>
             <td class="py-2 pr-3">
                 ${resumenItems(venta)}
                 <div class="mt-1">${badgePago(venta)}</div>
@@ -781,7 +781,7 @@ function renderizarHistorial() {
             <td class="py-2 pr-3 text-right font-bold">${formatoMoneda(total)}</td>
             <td class="py-2 text-right">
                 <button type="button" data-index="${index}"
-                    class="btn-detalle text-[#00A6F4] hover:underline font-mono text-xs font-medium">
+                    class="btn-detalle text-mono-secondary hover:underline font-mono text-xs font-medium">
                     Ver
                 </button>
             </td>`;
@@ -794,7 +794,7 @@ function renderizarHistorial() {
                 v.items.map(
                     (item, i) => `
                     <tr class="border-b border-zinc-200 dark:border-zinc-700 last:border-0">
-                        <td class="py-1 pr-3 font-mono text-[#78716B] dark:text-zinc-400">${new Date(v.fecha).toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" })}</td>
+                        <td class="py-1 pr-3 font-mono text-mono-text dark:text-zinc-400">${new Date(v.fecha).toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" })}</td>
                         <td class="py-1 pr-3">
                             ${esc(item.producto)}
                             ${i === 0 ? badgePago(v) : ""}
@@ -813,7 +813,7 @@ function renderizarHistorial() {
                     <span>Gastos: -${formatoMoneda(dia.resumenCaja.totalGastos)}</span>
                     <span>Falta cobrar: ${formatoMoneda(dia.resumenCaja.faltacobrar)}</span>
                     <span>Transferencias: ${formatoMoneda(dia.resumenCaja.transferencia)}</span>
-                    <span class="text-[#00A63D] dark:text-[#37F712] font-bold">Caja final: ${formatoMoneda(dia.resumenCaja.cajaFinal)}</span>
+                    <span class="text-mono-success dark:text-mono-primary font-bold">Caja final: ${formatoMoneda(dia.resumenCaja.cajaFinal)}</span>
                 </div>`
             : "";
         detalle.innerHTML = `
@@ -970,21 +970,21 @@ function renderizarCatalogo() {
         tr.innerHTML = `
             <td class="py-2 pr-3">
                 ${esc(p.nombre)}
-                <p class="text-xs text-[#78716B] dark:text-zinc-500">${esPromo ? "Consume: " + descripcionConsume(p) : ""}</p>
+                <p class="text-xs text-mono-text dark:text-zinc-500">${esPromo ? "Consume: " + descripcionConsume(p) : ""}</p>
             </td>
             <td class="py-2 pr-3 text-right">${formatoMoneda(p.precio)}</td>
             <td class="py-2 pr-3 text-right">
-                <span class="${stockBajo ? "text-[#FF2157] font-bold" : ""}">
+                <span class="${stockBajo ? "text-mono-danger font-bold" : ""}">
                     ${esPromo ? `auto (${stock})` : stock}
                 </span>
             </td>
             <td class="py-2 text-right whitespace-nowrap">
-                <button type="button" data-id="${id}"
-                    class="btn-editar-prod mr-2 text-[#00A6F4] hover:underline font-mono text-xs font-medium">
+                <button type="button" data-id="${esc(id)}"
+                    class="btn-editar-prod mr-2 text-mono-secondary hover:underline font-mono text-xs font-medium">
                     Editar
                 </button>
-                <button type="button" data-id="${id}"
-                    class="btn-eliminar-prod text-[#FF2157] hover:underline font-mono text-xs font-medium">
+                <button type="button" data-id="${esc(id)}"
+                    class="btn-eliminar-prod text-mono-danger hover:underline font-mono text-xs font-medium">
                     Eliminar
                 </button>
             </td>`;
@@ -1020,7 +1020,7 @@ function renderOpcionesVendedor() {
         .filter((m) => m.user_id)
         .map(
             (m) =>
-                `<option value="${m.user_id}">${esc(m.nombre || m.email)}${m.user_id === miUid() ? " (yo)" : ""}</option>`
+                `<option value="${esc(m.user_id)}">${esc(m.nombre || m.email)}${m.user_id === miUid() ? " (yo)" : ""}</option>`
         )
         .join("");
     dashVendedor.innerHTML = `<option value="">Todos</option>` + opciones;
@@ -1089,12 +1089,12 @@ function renderizarDashboard() {
         item.innerHTML = `
             <div class="flex justify-between text-sm mb-1">
                 <span class="font-bold">
-                    <span class="font-mono text-[#78716B] dark:text-zinc-500 mr-1">${index + 1}.</span>${esc(nombre)}
+                    <span class="font-mono text-mono-text dark:text-zinc-500 mr-1">${index + 1}.</span>${esc(nombre)}
                 </span>
-                <span class="text-xs text-[#78716B] dark:text-zinc-400">${stats.cantidad} uds · ${formatoMoneda(stats.total)}</span>
+                <span class="text-xs text-mono-text dark:text-zinc-400">${stats.cantidad} uds · ${formatoMoneda(stats.total)}</span>
             </div>
             <div class="h-2 rounded bg-zinc-200 dark:bg-zinc-800">
-                <div class="h-2 rounded bg-[#37F712]" style="width: ${pct}%"></div>
+                <div class="h-2 rounded bg-mono-primary" style="width: ${pct}%"></div>
             </div>`;
         listaProductos.appendChild(item);
     });
@@ -1138,18 +1138,18 @@ async function renderizarEquipo() {
         li.innerHTML = `
             <div class="min-w-0">
                 <p class="text-sm font-bold truncate">${esc(m.nombre || m.email)}</p>
-                <p class="text-xs text-[#78716B] dark:text-zinc-400 truncate">${esc(m.email)}</p>
+                <p class="text-xs text-mono-text dark:text-zinc-400 truncate">${esc(m.email)}</p>
             </div>
             <span class="flex items-center gap-2 shrink-0">
                 <span class="inline-block rounded px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider font-medium border ${
                     m.rol === "admin"
-                        ? "bg-[#FE9900]/15 text-[#FE9900] border-[#FE9900]/30"
+                        ? "bg-mono-warning/15 text-mono-warning border-mono-warning/30"
                         : pendiente
-                          ? "bg-zinc-200 dark:bg-zinc-800 text-[#78716B] dark:text-zinc-400 border-zinc-300 dark:border-zinc-700"
-                          : "bg-[#00A63D]/15 text-[#00A63D] dark:text-[#37F712] border-[#00A63D]/30"
+                          ? "bg-zinc-200 dark:bg-zinc-800 text-mono-text dark:text-zinc-400 border-zinc-300 dark:border-zinc-700"
+                          : "bg-mono-success/15 text-mono-success dark:text-mono-primary border-mono-success/30"
                 }">${m.rol === "admin" ? "admin" : pendiente ? "pendiente" : "vendedor"}</span>
                 <button type="button" data-email="${esc(m.email)}"
-                    class="btn-quitar-miembro text-[#FF2157] hover:underline font-mono text-xs font-medium">
+                    class="btn-quitar-miembro text-mono-danger hover:underline font-mono text-xs font-medium">
                     Quitar
                 </button>
             </span>`;
@@ -1268,7 +1268,7 @@ function importarRespaldo(archivo) {
 }
 
 const CLASES_INPUT_ONB =
-    "rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#37F712] focus:border-[#37F712]";
+    "rounded border border-zinc-400 dark:border-zinc-700 px-2.5 py-1.5 text-sm bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary";
 
 function agregarFilaOnboarding() {
     const row = document.createElement("div");
@@ -1280,8 +1280,8 @@ function agregarFilaOnboarding() {
             <input type="number" class="onb-precio sm:w-28 ${CLASES_INPUT_ONB}" placeholder="Precio" min="0" step="1">
             <input type="number" class="onb-stock sm:w-24 ${CLASES_INPUT_ONB}" placeholder="Stock" min="0" step="1">
         </div>
-        <label class="flex items-center gap-2 font-mono text-xs text-[#78716B] dark:text-zinc-400 cursor-pointer">
-            <input type="checkbox" class="onb-docena h-4 w-4 rounded border-zinc-400 accent-[#37F712]">
+        <label class="flex items-center gap-2 font-mono text-xs text-mono-text dark:text-zinc-400 cursor-pointer">
+            <input type="checkbox" class="onb-docena h-4 w-4 rounded border-zinc-400 accent-mono-primary">
             Se vende por docena y media docena
         </label>`;
     onbProductos.appendChild(row);
@@ -1446,8 +1446,8 @@ async function cargarRemoto() {
 
 function setModoLogin(modo) {
     modoLogin = modo;
-    const activo = "flex-1 rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider font-bold bg-[#37F712] text-zinc-950 transition-colors";
-    const inactivo = "flex-1 rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[#78716B] dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors";
+    const activo = "flex-1 rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider font-bold bg-mono-primary text-zinc-950 transition-colors";
+    const inactivo = "flex-1 rounded px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors";
     tabEntrar.className = modo === "entrar" ? activo : inactivo;
     tabCrear.className = modo === "crear" ? activo : inactivo;
     loginAyuda.textContent =
@@ -1517,7 +1517,7 @@ function router() {
     });
     navLinks.forEach((link) => {
         const activo = link.dataset.vista === vista;
-        link.classList.toggle("bg-[#37F712]", activo);
+        link.classList.toggle("bg-mono-primary", activo);
         link.classList.toggle("text-zinc-950", activo);
         link.classList.toggle("font-bold", activo);
         link.classList.toggle("text-zinc-400", !activo);
