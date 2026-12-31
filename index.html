@@ -567,20 +567,20 @@
             </section>
 
             <section class="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-300 dark:border-zinc-800 p-4">
-                <h2 class="text-base font-bold mb-3">Días con más ventas</h2>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold">Ventas por período</h2>
+                    <select id="dash-agrupar"
+                        class="rounded border border-zinc-400 dark:border-zinc-700 px-2 py-1 text-xs bg-white dark:bg-zinc-950 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-mono-primary focus:border-mono-primary">
+                        <option value="dia" selected>Por día</option>
+                        <option value="semana">Por semana</option>
+                        <option value="mes">Por mes</option>
+                    </select>
+                </div>
+
                 <p id="sin-dias" class="text-mono-text dark:text-zinc-400 text-xs py-4 text-center">Sin datos aún.</p>
-                <div id="contenedor-dias" class="hidden overflow-x-auto">
-                    <table class="w-full text-sm">
-                        <thead>
-                            <tr class="border-b border-zinc-300 dark:border-zinc-700 text-left font-mono text-xs uppercase tracking-wider text-mono-text dark:text-zinc-400">
-                                <th class="py-1.5 pr-3 font-medium">Fecha</th>
-                                <th class="py-1.5 pr-3 font-medium text-right">Ventas</th>
-                                <th class="py-1.5 pr-3 font-medium text-right">Uds</th>
-                                <th class="py-1.5 pr-3 font-medium text-right">Total</th>
-                            </tr>
-                        </thead>
-                        <tbody id="lista-dias"></tbody>
-                    </table>
+
+                <div id="contenedor-dias" class="hidden">
+                    <div id="grafico-ventas" class="flex h-48 gap-1 overflow-x-auto pb-1"></div>
                 </div>
             </section>
             </div>

@@ -180,6 +180,36 @@ function enRango(fechaISO, rango) {
     return t >= rango.desde.getTime() && t <= rango.hasta.getTime();
 }
 
+function agruparVentasPorPeriodo(ventasLista, modo = "dia") {
+    const grupos = new Map();
+    for (const v of ventasLista) {
+        const d = new Date(v.fecha);
+        d.setHours(0, 0, 0, 0);
+        if (modo === "mes") d.setDate(1);
+        else if (modo === "semana") d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+        const clave = d.getTime();
+        let g = grupos.get(clave);
+        if (!g) {
+            g = { clave, fecha: new Date(d), total: 0, cantidad: 0 };
+            grupos.set(clave, g);
+        }
+        g.total += Number(v.total) || 0;
+        g.cantidad += 1;
+    }
+    return [...grupos.values()]
+        .sort((a, b) => a.clave - b.clave)
+        .map((g) => ({
+            ...g,
+            etiqueta:
+                (modo === "semana" ? "sem " : "") +
+                g.fecha.toLocaleDateString(LOCALE, {
+                    ...(modo === "mes"
+                        ? { month: "short", year: "numeric" }
+                        : { day: "2-digit", month: "2-digit" }),
+                }),
+        }));
+}
+
 function generarCSV(ventasLista, historialLista, getNombreVendedor = () => "") {
     const filas = [
         ["fecha", "hora", "vendedor", "producto", "cantidad", "precio_unitario", "subtotal", "pago", "cliente", "total_venta", "cierre"],
@@ -233,6 +263,7 @@ if (typeof module !== "undefined" && module.exports) {
         extraerFiadosDeHistorial,
         calcularRangoDashboard,
         enRango,
+        agruparVentasPorPeriodo,
         generarCSV,
     };
 }

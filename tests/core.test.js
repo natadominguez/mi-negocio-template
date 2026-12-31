@@ -14,6 +14,7 @@ const {
     extraerFiadosDeHistorial,
     calcularRangoDashboard,
     enRango,
+    agruparVentasPorPeriodo,
     generarCSV,
 } = require("../core.js");
 
@@ -280,6 +281,48 @@ describe("calcularRangoDashboard y enRango", () => {
         assert.equal(enRango(rangoDia.desde.toISOString(), rangoDia), true);
         assert.equal(enRango(rangoDia.hasta.toISOString(), rangoDia), true);
         assert.equal(enRango(new Date(rangoDia.hasta.getTime() + 1).toISOString(), rangoDia), false);
+    });
+});
+
+describe("agruparVentasPorPeriodo", () => {
+    const ventas = [
+        { fecha: new Date(2026, 11, 28, 10).toISOString(), total: 100 }, // lunes
+        { fecha: new Date(2026, 11, 30, 10).toISOString(), total: 200 }, // miércoles, misma semana
+        { fecha: new Date(2026, 11, 30, 18).toISOString(), total: 50 },  // mismo día
+        { fecha: new Date(2027, 0, 5, 10).toISOString(), total: 300 },  // semana siguiente
+        { fecha: new Date(2026, 10, 15, 10).toISOString(), total: 400 },// otro mes
+    ];
+
+    it("agrupa por día ordenado y suma totales y cantidad de ventas", () => {
+        const g = agruparVentasPorPeriodo(ventas, "dia");
+        assert.equal(g.length, 4);
+        assert.deepEqual(g.map((x) => x.cantidad), [1, 1, 2, 1]);
+        assert.equal(g[2].total, 250);
+        assert.ok(g[0].clave < g[1].clave);
+    });
+
+    it("agrupa por semana empezando en lunes", () => {
+        const g = agruparVentasPorPeriodo(ventas, "semana");
+        assert.equal(g.length, 3);
+        assert.equal(g[0].cantidad, 1);
+        assert.equal(g[1].cantidad, 3);
+        assert.equal(g[1].total, 350);
+        assert.equal(g[2].cantidad, 1);
+        assert.equal(g[2].total, 300);
+        assert.ok(g[1].etiqueta.startsWith("sem "));
+    });
+
+    it("agrupa por mes y ordena cronológicamente", () => {
+        const g = agruparVentasPorPeriodo(ventas, "mes");
+        assert.equal(g.length, 3);
+        assert.equal(g[0].fecha.getMonth(), 10);
+        assert.equal(g[1].cantidad, 3);
+        assert.equal(g[1].total, 350);
+        assert.equal(g[2].fecha.getMonth(), 0);
+    });
+
+    it("devuelve lista vacía sin ventas", () => {
+        assert.deepEqual(agruparVentasPorPeriodo([], "dia"), []);
     });
 });
 

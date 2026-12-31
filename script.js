@@ -60,7 +60,8 @@ const sinProductos = document.getElementById("sin-productos");
 const listaProductos = document.getElementById("lista-productos");
 const sinDias = document.getElementById("sin-dias");
 const contenedorDias = document.getElementById("contenedor-dias");
-const tbodyDias = document.getElementById("lista-dias");
+const graficoVentas = document.getElementById("grafico-ventas");
+const dashAgrupar = document.getElementById("dash-agrupar");
 const dashPeriodo = document.getElementById("dash-periodo");
 const dashMes = document.getElementById("dash-mes");
 const dashMesWrap = document.getElementById("dash-mes-wrap");
@@ -1058,7 +1059,6 @@ function renderizarDashboard() {
     dashUnidades.textContent = unidadesTotal;
 
     const porProducto = {};
-    const porDia = {};
     todas.forEach((v) => {
         v.items.forEach((item) => {
             const p = (porProducto[item.producto] = porProducto[item.producto] || {
@@ -1068,12 +1068,6 @@ function renderizarDashboard() {
             p.cantidad += item.cantidad;
             p.total += item.subtotal;
         });
-
-        const fecha = new Date(v.fecha).toLocaleDateString(LOCALE);
-        const d = (porDia[fecha] = porDia[fecha] || { ventas: 0, unidades: 0, total: 0 });
-        d.ventas += 1;
-        d.unidades += unidadesDe(v);
-        d.total += v.total;
     });
 
     const productosRank = Object.entries(porProducto).sort(
@@ -1099,22 +1093,24 @@ function renderizarDashboard() {
         listaProductos.appendChild(item);
     });
 
-    const dias = Object.entries(porDia).sort((a, b) => b[1].total - a[1].total);
+    const grupos = agruparVentasPorPeriodo(todas, dashAgrupar.value);
 
-    tbodyDias.innerHTML = "";
-    sinDias.classList.toggle("hidden", dias.length > 0);
-    contenedorDias.classList.toggle("hidden", dias.length === 0);
-    dias.forEach(([fecha, stats]) => {
-        const tr = document.createElement("tr");
-        tr.className =
-            "border-b border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/60";
-        tr.innerHTML = `
-            <td class="py-2 pr-3">${fecha}</td>
-            <td class="py-2 pr-3 text-right">${stats.ventas}</td>
-            <td class="py-2 pr-3 text-right">${stats.unidades}</td>
-            <td class="py-2 pr-3 text-right font-bold">${formatoMoneda(stats.total)}</td>`;
-        tbodyDias.appendChild(tr);
-    });
+    sinDias.classList.toggle("hidden", grupos.length > 0);
+    contenedorDias.classList.toggle("hidden", grupos.length === 0);
+    const maxTotal = Math.max(1, ...grupos.map((g) => g.total));
+    graficoVentas.innerHTML = grupos
+        .map((g) => {
+            const h = Math.max(2, Math.round((g.total / maxTotal) * 120));
+            const detalle = `${g.etiqueta}: ${formatoMoneda(g.total)} · ${g.cantidad} ventas`;
+            return `
+            <div class="flex-1 min-w-12 flex flex-col items-center justify-end gap-1 h-full"
+                title="${esc(detalle)}">
+                <span class="text-[10px] font-mono text-mono-text truncate w-full text-center">${formatoMoneda(g.total)}</span>
+                <div class="w-full rounded-t-sm bg-mono-primary" style="height:${h}px"></div>
+                <span class="text-[10px] font-mono text-mono-text truncate w-full text-center">${esc(g.etiqueta)}</span>
+            </div>`;
+        })
+        .join("");
 }
 
 async function renderizarEquipo() {
@@ -1672,6 +1668,7 @@ dashPeriodo.addEventListener("change", () => {
 dashMes.addEventListener("change", renderizarDashboard);
 dashFecha.addEventListener("change", renderizarDashboard);
 dashVendedor.addEventListener("change", renderizarDashboard);
+dashAgrupar.addEventListener("change", renderizarDashboard);
 btnCancelarLogin.addEventListener("click", router);
 btnSync.addEventListener("click", () => {
     if (sesionActiva && membresia) cargarRemoto();
