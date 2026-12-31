@@ -22,7 +22,7 @@ Derivado de `app-ventas` (panadería, single-user en producción — **no tocarl
 - **Alta del dueño**: signup → si no hay membresía aparece el panel "Creá tu negocio" → `DB.crearNegocio()` inserta negocio + miembro admin.
 - **Alta de vendedores**: el admin carga el email en vista **Equipo** (`miembros` con `user_id` null). Cuando esa persona hace signup/login con ese email, `resolverMembresia()` en la Neon Function (`GET /me`) enlaza su `user_id` — la membresía se resuelve sola por email.
 - Todas las tablas operativas llevan `negocio_id`; `ventas`, `gastos`, `cierres` y `venta_items` además `vendedor_id` (quién registró la fila).
-- **Autorización** (en `functions/api/index.ts`): todos los endpoints validan el Bearer JWT de Neon Auth (`NEON_AUTH_JWKS_URL`) y verifican membresía/rol (`admin` vs `vendedor`) antes de consultar Postgres. Productos: todos leen, admin escribe (vendedores solo actualizan stock). Config: todos leen, admin escribe.
+- **Autorización** (en `functions/api/index.ts`): todos los endpoints validan el Bearer JWT de Neon Auth (`NEON_AUTH_JWKS_URL`) y verifican membresía/rol (`admin` vs `vendedor`) antes de consultar Postgres. Productos: todos leen, admin escribe (vendedores solo actualizan stock). Config: todos leen, admin escribe. Además, toda mutación de ventas/gastos/cierres verifica ownership por `vendedor_id` cuando el rol no es admin (upserts, `/cierres` y `/subir-todo` filtran filas ajenas); `miembros` solo lo ven/gestionan admins.
 - En el frontend: `membresia` + `esVendedor()`; el vendedor ve solo Registrar/Ventas (`[data-solo-admin]` oculta Productos, Dashboard, Equipo, importar, nombre de negocio). `VISTAS_VENDEDOR` en el router. Sin sesión la app funciona modo local con acceso completo (comerciante solo).
 
 ## Persistencia (offline-first: localStorage + Neon)
@@ -46,6 +46,7 @@ Derivado de `app-ventas` (panadería, single-user en producción — **no tocarl
 - `normalizarVenta()` migra formatos viejos — preserva `vendedorId` por el spread.
 - `generarIdProducto(nombre, dict)` — acepta el dict destino (el onboarding construye `nuevos` primero).
 - `config.setup === false` → router fuerza `vista-onboarding` (salvo vendedores, que reciben `setup = true` al primer pull — su catálogo viene del admin).
+- Dashboard: gráfico de barras "Ventas por período" (`#grafico-ventas`) alimentado por `agruparVentasPorPeriodo()` de `core.js` (modos `dia`/`semana`/`mes`, semana empieza lunes); etiquetas con `formatoMonedaCompacto()` (`$Nk`/`$N,M`), montos exactos solo en el tooltip.
 
 ## Convenciones importantes
 

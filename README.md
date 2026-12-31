@@ -10,7 +10,7 @@ PWA instalable, **offline-first** (funciona sin señal) y **multi-usuario**: un 
 - **Onboarding**: nombre del negocio, alias de transferencias, productos con stock y opción "se vende por docena" (crea packs automáticos)
 - **Ventas multi-item** con efectivo, transferencia o fiado (con cliente), fiados pendientes que sobreviven al cierre
 - **Caja del día**: capital inicial, gastos, ganancias en efectivo, transferencias, falta cobrar y caja final — el efectivo esperado arrastra como capital de mañana
-- **Dashboard** con filtro por período (hoy / mes / día / todo) **y por vendedor** (admin)
+- **Dashboard** con filtro por período (hoy / mes / día / todo) **y por vendedor** (admin), más gráfico de barras de ventas agrupadas por día, semana o mes
 - **Equipo** (admin): agregar vendedores por email — cuando esa persona crea su cuenta con ese email entra directo al negocio
 - **Sync con Neon**: opt-in, Neon Auth + Neon Function API + Lakebase Postgres, tombstones para borrados offline, push-antes-de-pull para no perder cambios locales y recarga automática al volver a la pestaña
 - **Sistema de diseño Mono** (`DESIGN.md`): estética monospace (`Space Mono` / `JetBrains Mono`), alto contraste, densidad compacta y modo claro/oscuro
