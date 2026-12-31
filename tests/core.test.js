@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const {
     normalizarVenta,
     formatoMoneda,
+    formatoMonedaCompacto,
     esc,
     stockDisponibleDe,
     componentesDeItem,
@@ -76,6 +77,16 @@ describe("formatoMoneda y esc", () => {
         assert.equal(formatoMoneda(NaN), "$0");
         assert.equal(formatoMoneda(undefined), "$0");
         assert.equal(formatoMoneda("abc"), "$0");
+    });
+
+    it("formatoMonedaCompacto abrevia montos grandes para etiquetas angostas", () => {
+        assert.equal(formatoMonedaCompacto(0), "$0");
+        assert.equal(formatoMonedaCompacto(99999), "$99.999");
+        assert.equal(formatoMonedaCompacto(150000), "$150k");
+        assert.equal(formatoMonedaCompacto(100000000), "$100M");
+        assert.equal(formatoMonedaCompacto(1234567), "$1,2M");
+        assert.equal(formatoMonedaCompacto(-2500000), "$-2,5M");
+        assert.equal(formatoMonedaCompacto(NaN), "$0");
     });
 
     it("escapa caracteres HTML peligrosos", () => {

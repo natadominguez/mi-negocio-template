@@ -1105,7 +1105,7 @@ function renderizarDashboard() {
             return `
             <div class="flex-1 min-w-12 flex flex-col items-center justify-end gap-1 h-full"
                 title="${esc(detalle)}">
-                <span class="text-[10px] font-mono text-mono-text truncate w-full text-center">${formatoMoneda(g.total)}</span>
+                <span class="text-[10px] font-mono text-mono-text truncate w-full text-center">${formatoMonedaCompacto(g.total)}</span>
                 <div class="w-full rounded-t-sm bg-mono-primary" style="height:${h}px"></div>
                 <span class="text-[10px] font-mono text-mono-text truncate w-full text-center">${esc(g.etiqueta)}</span>
             </div>`;

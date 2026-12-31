@@ -33,6 +33,21 @@ function formatoMoneda(valor) {
     return "$" + (Number.isFinite(n) ? n : 0).toLocaleString(LOCALE);
 }
 
+function formatoMonedaCompacto(valor) {
+    const n = Number(valor);
+    if (!Number.isFinite(n)) return "$0";
+    const abs = Math.abs(n);
+    if (abs >= 1e6) {
+        return (
+            "$" +
+            (n / 1e6).toLocaleString(LOCALE, { maximumFractionDigits: 1 }) +
+            "M"
+        );
+    }
+    if (abs >= 1e5) return "$" + Math.round(n / 1e3) + "k";
+    return formatoMoneda(n);
+}
+
 function esc(texto) {
     return String(texto).replace(
         /[&<>"']/g,
@@ -252,6 +267,7 @@ if (typeof module !== "undefined" && module.exports) {
         nuevoId,
         normalizarVenta,
         formatoMoneda,
+        formatoMonedaCompacto,
         esc,
         stockDisponibleDe,
         componentesDeItem,
